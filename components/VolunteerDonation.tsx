@@ -92,15 +92,6 @@ export default function VolunteerDonation() {
             style={{ backgroundImage: "url('/images/donationbanner/donationbanner-vertical.webp')" }}
           />
           <div className="absolute inset-0 bg-white/10" />
-
-          <button
-            onClick={() => setVideoOpen(true)}
-            aria-label="Play introduction video"
-            className="absolute left-1/2 top-1/2 z-20 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ffc107] text-[#122f2a] transition hover:scale-110"
-          >
-            <span className="absolute inset-[8px] rounded-full border border-dashed border-[#122f2a]" />
-            <Play size={20} fill="currentColor" />
-          </button>
         </div>
 
         {/* RIGHT */}

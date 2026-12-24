@@ -131,16 +131,6 @@ export default function DonateSupport() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap justify-between gap-5 pr-8">
-                <div className="rounded-[14px] bg-[#f7f4e9] px-4 py-3">
-                  <strong className="block text-[24px] font-extrabold text-[#00715d]">600</strong>
-                  <span className="text-[11px] font-bold text-[#66736f]">Gram Panchayats</span>
-                </div>
-                <div className="rounded-[14px] bg-[#f7f4e9] px-4 py-3">
-                  <strong className="block text-[24px] font-extrabold text-[#00715d]">5,800</strong>
-                  <span className="text-[11px] font-bold text-[#66736f]">Participants reported</span>
-                </div>
-              </div>
             </div>
 
           </div>
