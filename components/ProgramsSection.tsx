@@ -1,184 +1,113 @@
-
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Heart,
-  ArrowUp,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { programs } from "@/content/site-data";
+
+const AUTOPLAY_MS = 2500;
 
 export default function ProgramsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
 
-  const visiblePrograms = Array.from(
-    { length: 4 },
-    (_, index) => programs[(activeIndex + index) % programs.length]
-  );
+  useEffect(() => {
+    if (hovered || focused || programs.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const nextSlide = () => {
-    setActiveIndex((prev) => (prev + 1) % programs.length);
-  };
+    const timer = setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % programs.length);
+    }, AUTOPLAY_MS);
 
-  const prevSlide = () => {
-    setActiveIndex(
-      (prev) => (prev - 1 + programs.length) % programs.length
-    );
-  };
+    return () => clearTimeout(timer);
+  }, [activeIndex, hovered, focused]);
+
+  if (!programs.length) return null;
 
   return (
-    <section
-      id="programs"
-      className="relative isolate overflow-hidden bg-[#f7f7f3] py-14 lg:py-18"
-    >
-      {/* Background texture */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-50"
-        style={{
-          backgroundImage: `
-            radial-gradient(#dcded5 0.6px, transparent 0.6px),
-            radial-gradient(#ffffff 0.8px, transparent 0.8px)
-          `,
-          backgroundSize: "7px 7px, 11px 11px",
-          backgroundPosition: "0 0, 3px 4px",
-        }}
-      />
-
-
-      {/* Decorative green dot */}
-      <div className="pointer-events-none absolute right-[5%] top-[42%] hidden h-6 w-6 items-center justify-center rounded-full bg-[#b8ded2] md:flex">
-        <div className="h-2 w-2 rounded-full bg-[#087d65]" />
-      </div>
-
-      <div className="relative mx-auto max-w-[1200px] px-5 lg:px-8">
-
-        {/* Heading and navigation */}
-        <div className="mb-10 flex items-center justify-between gap-6">
-
-          <div>
-            <h2 className="font-title text-[38px] font-bold leading-[1.12] tracking-tight text-[#12372e] sm:text-[46px] lg:text-[50px]">
-              Our{" "}
-              <span className="text-[#f5b900]">
-                Programs
-              </span>
-              <br />
-              For a Better Tomorrow
-            </h2>
-          </div>
-
-          {/* Navigation arrows */}
-          <div className="hidden shrink-0 items-center gap-3 sm:flex">
-            <button
-              onClick={prevSlide}
-              aria-label="Previous programs"
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-[#12372e] text-white transition-all duration-300 hover:-translate-x-1 hover:bg-[#0c5949]"
-            >
-              <ArrowLeft size={21} />
-            </button>
-
-            <button
-              onClick={nextSlide}
-              aria-label="Next programs"
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-[#f5b900] text-[#12372e] transition-all duration-300 hover:translate-x-1 hover:bg-[#e8aa00]"
-            >
-              <ArrowRight size={21} />
-            </button>
-          </div>
+    <section id="programs" className="bg-[#0f3028] py-20 text-white lg:py-28">
+      <div className="mx-auto max-w-[1200px] px-5 lg:px-8">
+        <div className="mb-12 grid gap-5 md:grid-cols-[1.4fr_1fr] md:items-end md:gap-12">
+          <h2 className="font-title text-[40px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[52px] lg:text-[64px]">
+            Our programs for a better tomorrow
+          </h2>
+          <p className="max-w-[440px] font-body text-[15px] leading-[1.8] text-[#b9cfc6] sm:text-[16px]">
+            Initiatives that empower people, strengthen communities and build a
+            better future for everyone. Select a program to see more.
+          </p>
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {/* Expanding panels: stacked on mobile, side by side from md up */}
+        <ul
+          onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
+          onBlur={() => setFocused(false)}
+          className="flex flex-col gap-2 md:h-[540px] md:flex-row md:overflow-x-auto">
+          {programs.map((program, index) => {
+            const active = index === activeIndex;
+            const panelId = `program-panel-${index}`;
 
-          {visiblePrograms.map((program) => (
-            <article
-              key={program.title}
-              className="group flex h-full flex-col rounded-[17px] bg-white p-[9px] shadow-[0_4px_18px_rgba(20,50,40,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-            >
-              {/* Image */}
-              <div className="relative h-[190px] overflow-hidden rounded-[11px]">
+            return (
+              <li
+                key={program.title}
+                className={`group relative overflow-hidden rounded-2xl bg-[#1b463b] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  active
+                    ? "h-[440px] md:h-auto md:flex-[1_0_320px]"
+                    : "h-[76px] md:h-auto md:flex-[0_0_72px]"
+                }`}
+              >
                 <Image
                   src={program.image}
-                  alt={program.title}
+                  alt=""
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 700px"
+                  className={`object-cover transition-opacity duration-500 ${
+                    active ? "opacity-100" : "opacity-35 group-hover:opacity-60"
+                  }`}
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#081d18] via-[#081d18]/40 to-transparent" />
 
-                {/* Category badge */}
-                    <span className="absolute left-3 top-3 rounded-full bg-[#12372e] px-4 py-2 text-xs font-semibold text-[#f5b900] transition-colors hover:bg-[#f5b900] hover:text-black">
-                  {program.category}
-                </span>
-              </div>
-
-              {/* Card content */}
-              <div className="flex flex-1 flex-col px-2 pt-4">
-
-                <h3 className="text-[17px] font-bold leading-tight text-[#12372e]">
-                  {program.title}
-                </h3>
-
-                <p className="mt-2 min-h-[43px] text-[14px] leading-[1.5] text-[#777d79]">
-                  {program.description}
-                </p>
-
-                <a
-                  href={program.href}
-                  className="mt-auto inline-flex items-center justify-center gap-2 self-start rounded-full border border-[#12372e] px-6 py-3 text-[12px] font-semibold text-[#12372e] transition-all duration-300 hover:bg-[#12372e] hover:text-white"
-                >
-                  Learn More
-                  <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Pagination dots */}
-        <div className="mt-9 flex items-center justify-center gap-2">
-
-          {programs.map((program, index) => (
-            <button
-              key={program.title}
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Show programs starting at ${index + 1}`}
-              className={`flex items-center justify-center rounded-full transition-all duration-300 ${
-                activeIndex === index
-                  ? "h-6 w-6 border-2 border-[#13836b]"
-                  : "h-[9px] w-[9px] bg-[#d4d5d1] hover:bg-[#13836b]"
-              }`}
-            >
-              {activeIndex === index && (
-                <span className="h-3 w-3 rounded-full bg-[#13836b]" />
-              )}
-            </button>
-          ))}
-        </div>
-
-        {/* Mobile navigation */}
-        <div className="mt-6 flex justify-center gap-3 sm:hidden">
-          <button
-            onClick={prevSlide}
-            aria-label="Previous programs"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#12372e] text-white"
-          >
-            <ArrowLeft size={18} />
-          </button>
-
-          <button
-            onClick={nextSlide}
-            aria-label="Next programs"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f5b900] text-[#12372e]"
-          >
-            <ArrowRight size={18} />
-          </button>
-        </div>
-
+                {active ? (
+                  <div
+                    id={panelId}
+                    className="absolute inset-x-0 bottom-0 p-6 md:w-[min(100%,520px)] md:p-8"
+                  >
+                    <p className="font-body text-[13px] font-semibold text-[#f5c43d]">
+                      {program.category}
+                    </p>
+                    <h3 className="mt-2 font-title text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[34px]">
+                      {program.title}
+                    </h3>
+                    <p className="mt-3 font-body text-[14px] leading-[1.75] text-white/85">
+                      {program.description}
+                    </p>
+                    <a
+                      href={program.href}
+                      className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#f5b900] px-5 py-3 font-title text-[13px] font-semibold text-[#12372e] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      Explore program
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    aria-expanded="false"
+                    className="absolute inset-0 flex w-full items-center justify-between gap-4 px-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#f5c43d] md:flex-col-reverse md:justify-start md:px-0 md:py-5"
+                  >
+                    <span className="truncate font-title text-[16px] font-semibold md:max-h-[430px] md:rotate-180 md:[writing-mode:vertical-rl]">
+                      {program.title}
+                    </span>
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
-
     </section>
   );
 }
