@@ -9,19 +9,19 @@ const caveat = Caveat({ subsets: ["latin"], weight: ["700"] });
 
 const tabs = {
   "Our Mission": [
-    "RME is registered to work across India",
-    "Water, learning and skills programmes serve local communities",
-    "Nineteen projects and programmes are recorded in the 2026 profile",
+    "Strengthen the position and well-being of underserved communities",
+    "Bring education, health and livelihoods together",
+    "Work with women, children, small and marginal farmers, and other vulnerable groups",
   ],
   "Our Vision": [
-    "A World Where Every Child Can Go To School",
-    "Stronger Communities Through Shared Support",
-    "Long Term Change, Not Only Short Term Relief",
+    "Communities help shape decisions about shared services",
+    "Residents take part through women’s meetings, school sessions and village forums",
+    "Local priorities guide programmes in Delhi and Uttar Pradesh",
   ],
   Excellence: [
-    "Transparent Use Of Every Donation",
-    "Trained And Committed Volunteers",
-    "Regular Progress Reports For Donors",
+    "Identify needs through village mapping and household visits",
+    "Discuss priorities with women and students",
+    "Decide through Gram Sabhas and village committees",
   ],
 };
 
@@ -91,10 +91,6 @@ export default function DonateSupport() {
 
         {/* RIGHT CONTENT */}
         <div>
-          <p className={`${caveat.className} mb-2 flex items-center gap-3 text-[22px] text-[#00715d]`}>
-            <HandHeart size={22} />
-            Start Donating Poor People
-          </p>
           <h2 className="text-[34px] font-extrabold leading-[1.18] md:text-[46px]">
             Donate <span className="text-[#ffc107]">Support</span> To Make
             <br className="hidden md:block" /> Difference Way
@@ -105,16 +101,26 @@ export default function DonateSupport() {
             records work across Delhi and Uttar Pradesh.
           </p>
 
-          <div className="mt-12 flex flex-col gap-5 sm:flex-row">
+          <div className="mt-8">
             <div className="flex-1">
-              <div className="flex justify-between border-b border-[#e4e4e4] pb-3">
-                {tabNames.map((name) => (
+              <div
+                role="tablist"
+                aria-label="About RME"
+                className="inline-flex max-w-full flex-wrap gap-1 rounded-full bg-[#f3f5f0] p-1"
+              >
+                {tabNames.map((name, index) => (
                   <button
                     key={name}
+                    type="button"
                     onClick={() => setTab(name)}
-                    aria-pressed={tab === name}
-                    className={`h-10 rounded-full px-4 text-[13px] font-extrabold transition md:px-7 ${
-                      tab === name ? "bg-[#00715d] text-white" : "hover:text-[#00715d]"
+                    role="tab"
+                    aria-selected={tab === name}
+                    aria-controls="rme-about-tabpanel"
+                    id={`rme-about-tab-${index}`}
+                    className={`h-9 rounded-full px-3 text-[12px] font-extrabold transition-colors sm:px-4 sm:text-[13px] ${
+                      tab === name
+                        ? "bg-[#00715d] text-white shadow-sm"
+                        : "text-[#66736f] hover:bg-white hover:text-[#00715d]"
                     }`}
                   >
                     {name}
@@ -122,17 +128,20 @@ export default function DonateSupport() {
                 ))}
               </div>
 
-              <ul className="mt-7 min-h-[90px] space-y-[10px]">
+              <ul
+                id="rme-about-tabpanel"
+                role="tabpanel"
+                aria-labelledby={`rme-about-tab-${tabNames.indexOf(tab)}`}
+                className="mt-4 space-y-2"
+              >
                 {tabs[tab].map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-[13.5px] font-medium text-[#66736f]">
+                  <li key={item} className="flex items-start gap-2.5 text-[13px] font-medium leading-5 text-[#66736f]">
                     <Check size={17} strokeWidth={3} className="shrink-0 text-[#ffc107]" />
                     {item}
                   </li>
                 ))}
               </ul>
-
             </div>
-
           </div>
         </div>
       </div>
