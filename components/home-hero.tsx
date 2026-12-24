@@ -53,23 +53,36 @@ export function HomeHero() {
   }, []);
   const slide = slides[active];
 
+  const animatedText = (text: string, startIndex = 0) =>
+    Array.from(text).map((character, index) => (
+      <span
+        aria-hidden="true"
+        className="hero-letter"
+        style={{ animationDelay: `${(startIndex + index) * 24}ms` }}
+        key={`${character}-${index}-${active}`}
+      >
+        {character === " " ? "\u00A0" : character}
+      </span>
+    ));
+
   return (
-    <section className="home-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(7, 37, 30, .88) 0%, rgba(7, 37, 30, .68) 44%, rgba(7, 37, 30, .1) 100%), url("${slide.image}")`, backgroundPosition: slide.focus }}>
+    <section key={slide.image} className="home-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(7, 37, 30, .88) 0%, rgba(7, 37, 30, .68) 44%, rgba(7, 37, 30, .1) 100%), url("${slide.image}")`, backgroundPosition: slide.focus }}>
       <div className="container hero-layout">
         <div className="hero-copy" key={slide.image}>
           {/* <div className="text-golden-yellow font-heading text-lg">{slide.eyebrow}</div> */}
           <h1 className="text-[48px] leading-[58px] font-title font-extrabold capitalize tracking-[0.02em]">
-            <span className="font-title">{slide.line1}</span>
+            <span className="sr-only">{slide.line1} {slide.line2} {slide.highlight} {slide.line3}</span>
+            <span aria-hidden="true" className="font-title">{animatedText(slide.line1)}</span>
             <br />
-            <span>
-              {slide.line2}{" "}
-              <span className="text-golden-yellow font-heading">{slide.highlight}</span>
+            <span aria-hidden="true">
+              {animatedText(slide.line2, slide.line1.length)}{" "}
+              <span className="text-golden-yellow font-heading">{animatedText(slide.highlight, slide.line1.length + slide.line2.length + 1)}</span>
             </span>
             <br />
-            <span>{slide.line3}</span>
+            <span aria-hidden="true">{animatedText(slide.line3, slide.line1.length + slide.line2.length + slide.highlight.length + 2)}</span>
           </h1>
           <div className="hero-actions">
-            <Link href="/our-causes" className="button hero-cta rounded-full border-golden-yellow text-golden-yellow">Explore now <ArrowRight size={17} /></Link>
+            <Link href="/donate-us" className="button hero-cta hero-cta-primary rounded-full">Donate Now <ArrowRight size={17} /></Link>
             <Link href="/about" className="button hero-cta rounded-full border-golden-yellow text-golden-yellow">Get to know us <ArrowRight size={17} /></Link>
           </div>
         </div>

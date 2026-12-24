@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useEffect, useRef } from "react";
 import {
   HandHeart,
   HeartHandshake,
@@ -14,18 +15,41 @@ import {
 } from "lucide-react";
 
 const features = [
-  "Helped Fund 3,265 Project Powerful Corporate Poor.",
-  "We Give Child A Gift Of A Education",
-  "We Help Companies Develop Powerful Corporate Social Responsibility,",
+  "600 Gram Panchayats are covered across Baghpat and Bijnor.",
+  "Jal Jeevan Mission work supports village water planning and testing.",
+  "Nineteen projects connect education, skills, health and community rights.",
 ];
 
 export default function DonateBanner() {
+  const imageSectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = imageSectionRef.current;
+    if (!section) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      section.classList.add("is-visible");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add("is-visible");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="relative overflow-hidden bg-white px-5 py-16 lg:px-12 lg:py-20">
       <div className="mx-auto grid max-w-[1400px] items-center gap-16 lg:grid-cols-2">
 
         {/* LEFT IMAGE SECTION */}
-        <div className="relative mx-auto w-full max-w-[540px] pb-8 pl-8">
+        <div ref={imageSectionRef} className="donation-image-reveal relative mx-auto w-full max-w-[540px] pb-8 pl-8">
 
           {/* Decorative dots */}
           <div className="absolute -left-1 bottom-28 z-0 grid grid-cols-2 gap-3">
@@ -43,7 +67,7 @@ export default function DonateBanner() {
           </div>
 
           {/* Main image */}
-          <div className="relative z-10 ml-16 mt-12 h-[490px] overflow-hidden rounded-2xl border-[7px] border-white shadow-xl sm:ml-20">
+          <div className="donation-main-image relative z-10 ml-16 mt-12 h-[490px] overflow-hidden rounded-2xl border-[7px] border-white shadow-xl sm:ml-20">
             <img
               src="/images/donationbanner/donationbanner-vertical.webp"
               alt="Helping poor people"
@@ -62,7 +86,7 @@ export default function DonateBanner() {
           </div>
 
           {/* Top image */}
-          <div className="absolute left-0 top-0 z-20 h-[215px] w-[220px] overflow-hidden rounded-2xl border-[7px] border-white shadow-xl">
+          <div className="donation-top-image absolute left-0 top-0 z-20 h-[215px] w-[220px] overflow-hidden rounded-2xl border-[7px] border-white shadow-xl">
             <img
               src="/images/donationbanner/donationbanner-top.webp"
               alt="Children receiving food"
@@ -79,7 +103,7 @@ export default function DonateBanner() {
           </div>
 
           {/* Bottom image */}
-          <div className="absolute bottom-0 right-0 z-20 h-[205px] w-[220px] overflow-hidden rounded-2xl border-[7px] border-white shadow-xl">
+          <div className="donation-bottom-image absolute bottom-0 right-0 z-20 h-[205px] w-[220px] overflow-hidden rounded-2xl border-[7px] border-white shadow-xl">
             <img
               src="/images/donationbanner/donationbanner-bottom.webp"
               alt="Happy child"
@@ -200,14 +224,7 @@ export default function DonateBanner() {
         ♡
       </div>
 
-      {/* Scroll top */}
-      <button
-        aria-label="Back to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full border-[5px] border-[#b1d9ce] bg-white text-[#087a65] shadow"
-      >
-        <ArrowUp size={22} />
-      </button>
+
     </section>
   );
 }

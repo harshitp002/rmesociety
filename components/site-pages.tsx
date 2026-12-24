@@ -26,7 +26,6 @@ function HomePage() {
   return (
     <>
       <HomeHero />
-      <Sponsors />
       {/* <CharitySection /> */}
       <DonationBanner />
       <ProgramsSection />
@@ -36,6 +35,7 @@ function HomePage() {
       <ProgramImageSlider />
       <DonateSupport />
       {/* <LatestNews /> */}
+      <Sponsors />
 
     </>
   );
