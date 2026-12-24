@@ -57,8 +57,8 @@ export function HomeHero() {
     <section className="home-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(7, 37, 30, .88) 0%, rgba(7, 37, 30, .68) 44%, rgba(7, 37, 30, .1) 100%), url("${slide.image}")`, backgroundPosition: slide.focus }}>
       <div className="container hero-layout">
         <div className="hero-copy" key={slide.image}>
-          <div className="text-golden-yellow font-heading text-lg">{slide.eyebrow}</div>
-          <h1 className="text-[60px] leading-[70px] font-title font-extrabold capitalize tracking-[0.02em]">
+          {/* <div className="text-golden-yellow font-heading text-lg">{slide.eyebrow}</div> */}
+          <h1 className="text-[48px] leading-[58px] font-title font-extrabold capitalize tracking-[0.02em]">
             <span className="font-title">{slide.line1}</span>
             <br />
             <span>

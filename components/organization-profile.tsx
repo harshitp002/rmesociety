@@ -136,7 +136,6 @@ export function OrganizationProfileOverview() {
       <section className="section-pad bg-[#fbf9f2]">
         <div className="container">
           <Reveal className="mb-10 max-w-[740px]">
-            <span className="eyebrow">RME at a glance · 2026 profile</span>
             <h2 className="mt-3 font-title text-[38px] font-extrabold leading-tight text-[#12372e] sm:text-[48px]">
               Local roots, work across communities.
             </h2>

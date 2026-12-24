@@ -33,7 +33,7 @@ export default function ProgramsSection() {
   return (
     <section
       id="programs"
-      className="relative isolate overflow-hidden bg-[#f7f7f3] py-20 lg:py-24"
+      className="relative isolate overflow-hidden bg-[#f7f7f3] py-14 lg:py-18"
     >
       {/* Background texture */}
       <div
@@ -48,14 +48,6 @@ export default function ProgramsSection() {
         }}
       />
 
-      {/* Decorative heart */}
-      <div className="pointer-events-none absolute bottom-24 left-8 hidden text-[#deded8] md:block">
-        <Heart
-          size={65}
-          strokeWidth={1}
-          className="-rotate-12"
-        />
-      </div>
 
       {/* Decorative green dot */}
       <div className="pointer-events-none absolute right-[5%] top-[42%] hidden h-6 w-6 items-center justify-center rounded-full bg-[#b8ded2] md:flex">
@@ -68,18 +60,6 @@ export default function ProgramsSection() {
         <div className="mb-10 flex items-center justify-between gap-6">
 
           <div>
-            <div className="mb-4 flex items-center gap-3">
-              <Heart
-                size={21}
-                className="text-[#12836b]"
-                strokeWidth={1.7}
-              />
-
-              <span className="font-medium italic text-[#12836b]">
-                Learn. Grow. Make an Impact
-              </span>
-            </div>
-
             <h2 className="font-title text-[38px] font-bold leading-[1.12] tracking-tight text-[#12372e] sm:text-[46px] lg:text-[50px]">
               Our{" "}
               <span className="text-[#f5b900]">
@@ -198,15 +178,6 @@ export default function ProgramsSection() {
         </div>
 
       </div>
-
-      {/* Back to top decoration */}
-      <a
-        href="#top"
-        aria-label="Back to top"
-        className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border-[4px] border-[#b8ded2] bg-white text-[#12836b]"
-      >
-        <ArrowUp size={19} />
-      </a>
 
     </section>
   );

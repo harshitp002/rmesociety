@@ -27,12 +27,12 @@ function HomePage() {
     <>
       <HomeHero />
       <Sponsors />
-      <CharitySection />
+      {/* <CharitySection /> */}
       <DonationBanner />
       <ProgramsSection />
       <VolunteerDonation />
-      <DonationHero />
-      <TestimonialsSection />
+      {/* <DonationHero /> */}
+      {/* <TestimonialsSection /> */}
       <ProgramImageSlider />
       <DonateSupport />
       {/* <LatestNews /> */}
@@ -126,26 +126,21 @@ function AboutPage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[#f7f4e9] py-14 sm:py-20 lg:min-h-[640px] lg:py-24">
+      <section className="relative isolate overflow-hidden bg-[#f7f4e9] py-12 lg:min-h-[640px] lg:py-14">
         <div aria-hidden="true" className="pointer-events-none absolute -right-48 -top-40 -z-10 h-[620px] w-[620px] rounded-full border border-[#d6bd69]/35" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-12 -z-10 h-[360px] w-[360px] rounded-full border border-[#d6bd69]/35" />
         <div className="container grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <Reveal className="relative z-10">
-            <span className="eyebrow">{brand.fullName} <span className="h-px w-8 bg-[#d6aa25]" /> New Delhi</span>
             <h1 className="mt-6 max-w-[680px] text-[43px] font-extrabold leading-[1.02] tracking-[-0.055em] text-[#12372e] sm:text-[58px] lg:text-[68px]">
               A small beginning.
               <span className="mt-2 block text-[#d9a600]">A more hopeful future.</span>
             </h1>
             <p className="mt-7 max-w-[610px] text-[16px] leading-8 text-[#53665e] sm:text-[17px]">
-              Registered in 1998, RME grew from a primary school in a South East Delhi slum into a society working for the rights and well-being of women, children and communities.
+              Registered in 1998, RME(Ram Manohar Educational) Society grew from a primary school in a South East Delhi slum into a society working for the rights and well-being of women, children and communities.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/#programs" className="button button-green">Explore our programs <ArrowRight size={17} /></Link>
               <Link href="/contact" className="button button-outline">Start a conversation</Link>
-            </div>
-            <div className="mt-9 flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.13em] text-[#62736c]">
-              <span className="h-px w-9 bg-[#d6aa25]" />
-              Community first · New Delhi
             </div>
           </Reveal>
 
@@ -159,9 +154,6 @@ function AboutPage() {
                 sizes="(min-width: 1024px) 52vw, 100vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
               />
-              <span className="absolute left-5 top-5 rounded-full border border-white/70 bg-[#fbf9f2]/95 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#12372e] sm:left-7 sm:top-7">
-                People · Possibility · Progress
-              </span>
             </div>
             <div className="absolute -bottom-1 right-0 h-[145px] w-[145px] overflow-hidden rounded-[25px] border-[7px] border-[#f7f4e9] bg-white sm:h-[190px] sm:w-[190px]">
               <Image
@@ -172,24 +164,13 @@ function AboutPage() {
                 className="object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
-            <div className="absolute -bottom-2 left-0 flex items-center gap-3 rounded-2xl bg-[#12372e] px-5 py-4 text-white shadow-[0_12px_35px_rgba(18,55,46,0.18)] transition-transform duration-300 hover:-translate-y-1">
-              <HandHeart className="text-[#ffc107]" size={27} />
-              <div>
-                <strong className="block text-[18px] leading-tight">Community-rooted</strong>
-                <span className="mt-1 block text-[12px] text-white/75">A community-rooted journey</span>
-              </div>
-            </div>
-            <div aria-hidden="true" className="absolute -right-4 -top-7 hidden h-[112px] w-[112px] items-center justify-center rounded-full border border-[#d6aa25]/60 bg-[#f7f4e9]/90 text-center text-[10px] font-extrabold uppercase leading-5 tracking-[0.14em] text-[#12372e] animate-spin [animation-duration:24s] lg:flex">
-              Rooted in care<br />growing together
-            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="section-pad bg-[#fbf9f2]">
+      {/* <section className="section-pad bg-[#fbf9f2]">
         <div className="container">
           <Reveal className="mb-12 max-w-[700px]">
-            <span className="eyebrow">Our story, in motion</span>
             <h2 className="mt-3 font-title text-[38px] font-extrabold leading-tight text-[#12372e] sm:text-[50px]">
               One local beginning. A wider horizon.
             </h2>
@@ -214,7 +195,7 @@ function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <OrganizationProfileOverview />
 
@@ -461,10 +442,6 @@ function DonatePage() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-[320px] w-[320px] rounded-full bg-white/[0.025]" />
         <div className="container relative">
           <div className="max-w-[760px]">
-            <span className="eyebrow eyebrow-light">
-              <HandHeart size={18} className="text-[#ffc107]" />
-              Give with purpose
-            </span>
             <h1 className="mt-3 font-title text-[40px] font-extrabold leading-[1.06] tracking-[-0.045em] text-white sm:text-[54px] lg:text-[62px]">
               Help community-led change <span className="text-[#ffc107]">grow.</span>
             </h1>
@@ -1068,7 +1045,7 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
               <span aria-hidden="true">/</span>
               <span aria-current="page" className="text-[#12372e]">{program.title}</span>
             </nav>
-            <span className="eyebrow">{program.category} <span className="h-px w-8 bg-[#d6aa25]" /> RME Program</span>
+           
             <h1 className="mt-5 max-w-[650px] text-[42px] font-extrabold leading-[1.05] tracking-[-0.05em] text-[#12372e] sm:text-[56px] lg:text-[62px]">
               {program.title}
             </h1>

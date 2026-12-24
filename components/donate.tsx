@@ -104,14 +104,6 @@ export default function DonateBanner() {
         {/* RIGHT CONTENT SECTION */}
         <div className="relative z-10">
 
-          {/* Small heading */}
-          <div className="mb-5 flex items-center gap-3">
-            <HandHeart className="h-7 w-7 text-[#087a65]" />
-            <p className="font-serif text-xl font-semibold italic text-[#087a65]">
-              Start Donating Poor People
-            </p>
-          </div>
-
           {/* Main heading */}
           <h2 className="max-w-[650px] text-[38px] font-bold leading-[1.2] tracking-tight text-[#16352e] sm:text-[46px] lg:text-[48px]">
             Helping Each Other Can Make{" "}
@@ -194,7 +186,7 @@ export default function DonateBanner() {
                   Phone
                 </span>
                 <span className="text-[15px] font-semibold">
-                  +236 (456) 896 22
+                  +91 98998 04012
                 </span>
               </span>
             </a>
