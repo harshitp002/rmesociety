@@ -128,10 +128,6 @@ export default function AboutPage() {
         />
         <div className="container relative grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div>
-            <p className={`${eyebrow} inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[#ffc107]`}>
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ffc107]" />
-              About RME · Since 1998
-            </p>
             <h1 className="mt-7 font-title text-[42px] font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-[64px] xl:text-[72px]">
               From one Delhi settlement to{" "}
               <span className="relative whitespace-nowrap text-[#ffc107]">600 village councils.</span>
