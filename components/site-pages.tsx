@@ -58,10 +58,8 @@ function CauseDetailPage() {
     </section></>
   );
 }
-
 function DonatePage() {
   const featuredPrograms = programs.slice(0, 3);
-  const programIcons = [Sprout, UsersRound, BookOpen];
 
   return (
     <>
@@ -116,58 +114,53 @@ function DonatePage() {
         </div>
       </section>
 
-      <section className="bg-[#fffdfa] py-14 sm:py-20">
-        <div className="container">
-          <div className="mx-auto max-w-[680px] text-center">
-            <span className="eyebrow">Where your care can grow</span>
-            <h2 className="mt-2 font-title text-[30px] font-extrabold leading-tight tracking-[-0.035em] text-[#12372e] sm:text-[40px]">
+      <section className="bg-white py-16 sm:py-24">
+        <div className="container grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
+          <div className="self-start lg:sticky lg:top-24">
+            <h2 className="font-title text-[32px] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#12372e] sm:text-[44px]">
               Support work rooted in community.
             </h2>
-            <p className="mt-3 text-[13px] leading-7 text-[#69766f] sm:text-[14px]">
+            <p className="mb-0 mt-5 max-w-[440px] text-[16px] leading-8 text-[#55665e]">
               Explore a few of RME&apos;s program areas and learn more about the work your
               generosity can help sustain.
             </p>
           </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {featuredPrograms.map((program, index) => {
-              const Icon = programIcons[index];
-              return (
-                <article
-                  key={program.slug}
-                  className="group rounded-[20px] border border-[#eee8de] bg-white p-6 shadow-[0_12px_30px_rgba(18,55,46,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#c5d8ce] hover:shadow-[0_18px_38px_rgba(18,55,46,0.1)]"
+
+          <ul className="border-t-4 border-[#12372e]">
+            {featuredPrograms.map((program) => (
+              <li key={program.slug} className="border-b border-[#12372e]/15">
+                <Link
+                  href={program.href}
+                  className="group block py-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00715d] sm:px-4 sm:hover:bg-[#f3f8f5]"
                 >
-                  <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[#eaf4ed] text-[#00715d] transition-colors group-hover:bg-[#ffc107] group-hover:text-[#12372e]">
-                    <Icon size={20} />
-                  </span>
-                  <h3 className="mt-4 font-title text-[17px] font-extrabold text-[#12372e]">
+                  <h3 className="font-title text-[23px] font-extrabold leading-tight text-[#12372e] sm:text-[28px]">
                     {program.title}
                   </h3>
-                  <p className="mb-4 mt-2 text-[12px] leading-6 text-[#6b7771]">
+                  <p className="mb-4 mt-3 max-w-[620px] text-[15px] leading-7 text-[#55665e]">
                     {program.description}
                   </p>
-                  <Link
-                    href={program.href}
-                    className="inline-flex items-center gap-2 text-[11px] font-extrabold text-[#00715d]"
-                  >
-                    Explore this program <ArrowRight size={14} />
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
+                  <span className="text-[14px] font-extrabold text-[#00715d] underline decoration-[#ffc107] decoration-2 underline-offset-[6px] group-hover:decoration-4">
+                    Explore this program
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="bg-[#f7f5ee] py-10 sm:py-12">
-        <div className="container flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+      <section className="bg-[#ffc107] py-12 sm:py-16">
+        <div className="container flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div>
-            <span className="eyebrow">Questions about giving?</span>
-            <h2 className="mb-0 mt-2 font-title text-[23px] font-extrabold text-[#12372e] sm:text-[28px]">
-              We would be glad to hear from you.
+            <h2 className="mb-0 font-title text-[28px] font-extrabold leading-tight tracking-[-0.03em] text-[#12372e] sm:text-[36px]">
+              Questions about giving?
             </h2>
+            <p className="mb-0 mt-2 text-[16px] leading-7 text-[#12372e]">
+              We would be glad to hear from you.
+            </p>
           </div>
           <Link href="/contact" className="button button-green">
-            Contact RME <ArrowRight size={16} />
+            Contact RME
           </Link>
         </div>
       </section>
