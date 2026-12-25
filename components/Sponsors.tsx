@@ -1,81 +1,79 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const sponsorImages = [
-  { src: "/images/sponsors/sponsors1.jpg", name: "Department of Art and Culture" },
+const sponsors = [
+  { src: "/images/sponsors/sponsors1.jpg", name: "Department of Art and Culture, Government of Delhi" },
   { src: "/images/sponsors/sponsors2.jpg", name: "Directorate of Technical Education & Training" },
   { src: "/images/sponsors/sponsors3.jpg", name: "Delhi Social Welfare Board" },
   { src: "/images/sponsors/sponsors4.jpg", name: "Rotary Club of Delhi" },
   { src: "/images/sponsors/sponsors5.jpg", name: "South East District-3010" },
 ];
 
+// Repeated so that each half of the track is wider than a large screen
+const half = [...sponsors, ...sponsors];
+const track = [...half, ...half];
+
+const css = `
+.sp-up { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform 1s cubic-bezier(.16,1,.3,1); }
+.sp-seen .sp-up { opacity: 1; transform: none; }
+.sp-window { mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.sp-track { animation: sp-scroll 45s linear infinite; }
+.sp-window:hover .sp-track { animation-play-state: paused; }
+@keyframes sp-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .sp-up { opacity: 1; transform: none; transition: none; }
+  .sp-window { mask-image: none; overflow-x: auto; }
+  .sp-track { animation: none; }
+}
+`;
+
 export default function Sponsors() {
-  const [paused, setPaused] = useState(false);
-  const images = [...sponsorImages, ...sponsorImages];
+  const root = useRef<HTMLElement>(null);
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    if (!root.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setSeen(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.2 });
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section aria-label="Our sponsors" className="w-full overflow-hidden bg-[#f6f6f6] py-10">
-      <div className="container mb-7 text-center">
-        <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#00715d]">Partners and supporters</p>
-        <h2 className="text-[28px] font-extrabold text-[#12372e] sm:text-[36px]">These are our sponsors</h2>
-      </div>
-      <div
-        className="w-full overflow-hidden"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        <div className={`sponsors-track flex w-max${paused ? " is-paused" : ""}`}>
-          {images.map((image, index) => {
-            const isDuplicate = index >= sponsorImages.length;
+    <section ref={root} aria-label="Our sponsors" className={`w-full overflow-hidden bg-white py-16 text-[#12372e] md:py-24 ${seen ? "sp-seen" : ""}`}>
+      <style>{css}</style>
+      <header className="sp-up mx-auto max-w-3xl px-5 text-center">
+        <h2 className="font-title text-[34px] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-[46px]">
+          Our sponsors
+        </h2>
+        <p className="mt-4 text-[17px] leading-8 text-[#4d5f57]">
+          With thanks to the organisations that support our work with communities.
+        </p>
+      </header>
 
-            return (
-              <div
-                key={`${image.src}-${index}`}
-                aria-hidden={isDuplicate}
-                className="sponsor-item group/item relative flex h-[150px] w-[50vw] min-w-[50vw] items-center justify-center px-6 md:w-[25vw] md:min-w-[25vw]"
-              >
-                <img
-                  src={image.src}
-                  alt={isDuplicate ? "" : image.name}
-                  className="h-[120px] w-full object-contain grayscale opacity-50 transition-all duration-300 group-hover/item:grayscale-0 group-hover/item:opacity-100"
-                />
-                {!isDuplicate && (
-                  <span className="absolute mt-[145px] max-w-[220px] text-center text-[11px] font-bold text-[#5d6d66]">
-                    {image.name}
-                  </span>
-                )}
-              </div>
-            );
-          })}
+      <div className="sp-up mt-10" style={{ transitionDelay: "200ms" }}>
+        <div className="sp-window overflow-hidden">
+          <ul className="sp-track m-0 flex w-max list-none p-0 py-4">
+            {track.map((sponsor, i) => (
+              <li key={i} aria-hidden={i >= sponsors.length} className="w-[280px] shrink-0 px-3">
+                <figure className="group m-0 flex h-full flex-col rounded-[28px] bg-[#eef6f4] p-3 transition duration-300 hover:-translate-y-2 hover:bg-[#12372e] hover:text-white">
+                  <div className="flex h-[150px] items-center justify-center overflow-hidden rounded-[20px] bg-white p-5">
+                    <img src={sponsor.src} alt="" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110" />
+                  </div>
+                  <figcaption className="flex min-h-[72px] items-center justify-center px-2 pt-3 text-center text-[14px] font-extrabold leading-5">
+                    {sponsor.name}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-
-      <style jsx>{`
-        .sponsors-track {
-          animation: sponsors-scroll 20s linear infinite;
-        }
-
-        .sponsors-track.is-paused {
-          animation-play-state: paused;
-        }
-
-        @keyframes sponsors-scroll {
-          from {
-            transform: translateX(0);
-          }
-
-          to {
-            transform: translateX(-50%);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .sponsors-track {
-            animation: none;
-          }
-        }
-      `}</style>
     </section>
   );
 }
