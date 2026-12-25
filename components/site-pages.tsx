@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { LocalizedImage as Image, LocalizedImg } from "@/components/localized-image";
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, CheckCircle2, Clock3, Compass, Eye, HandHeart, Handshake, ImagePlus, Leaf, Mail, MapPin, Quote, Scale, ShieldCheck, Sprout, UsersRound } from "lucide-react";
 import { brand, campaigns, events, faqs, image, programs, stories, team } from "@/content/site-data";
 import { DonationForm, FAQList, MessageForm, ProgressBar } from "@/components/interactive";
@@ -23,6 +23,7 @@ import AreaOfOperation from "./AreaOfOperation";
 import HomeGallerySection from "./HomeGallerySection";
 import { ContactPageSection } from "./contact";
 import AboutPage from "./About";
+import { LocalizedText as T } from "@/components/locale-provider";
 
 function HomePage() {
   return (
@@ -46,15 +47,15 @@ function HomePage() {
 }
 
 function CausesPage() {
-  return <><PageHero title="Small acts, lasting change." eyebrow="Our community campaigns" imageUrl={image("photo-1488521787991-ed7bbaae773c")} /><section className="section-pad section-soft"><div className="container"><SectionHeading eyebrow="Choose a place to start" title="Campaigns shaped by our community." copy="Every campaign starts with a local idea and a practical plan. Find the one that speaks to you." /><CampaignGrid /><div className="center-action"><Link className="button button-outline" href="/donate-us">Support the work <ArrowRight size={17} /></Link></div></div></section></>;
+  return <><PageHero title="Small acts, lasting change." eyebrow="Our community campaigns" imageUrl={image("photo-1488521787991-ed7bbaae773c")} /><section className="section-pad section-soft"><div className="container"><SectionHeading eyebrow="Choose a place to start" title="Campaigns shaped by our community." copy="Every campaign starts with a local idea and a practical plan. Find the one that speaks to you." /><CampaignGrid /><div className="center-action"><Link className="button button-outline" href="/donate-us"><T text="Support the work" /> <ArrowRight size={17} /></Link></div></div></section></>;
 }
 
 function CauseDetailPage() {
   const campaign = campaigns[0];
   return (
     <><PageHero title={campaign.title} eyebrow={campaign.category} imageUrl={campaign.image} /><section className="section-pad container detail-layout">
-      <article className="article-content"><img className="article-cover" src={campaign.image} alt="Children taking part in a community learning program" /><div className="article-meta"><span>{campaign.category}</span><span>Community-led since 2024</span></div><h2>Every child deserves a place to wonder.</h2><p>For many children, a welcoming space to learn can make all the difference. This campaign helps local partners create safe, joyful places where young people can read, ask questions and find encouragement.</p><p>With neighbors leading the way, donations support books and supplies, after-school learning sessions and small improvements to shared spaces. Together, we can make sure every learner feels seen and supported.</p><h3>How your gift helps</h3><ul className="check-list"><li><CheckCircle2 size={18} /> $25 fills a shelf with new and pre-loved books</li><li><CheckCircle2 size={18} /> $50 provides hands-on learning materials</li><li><CheckCircle2 size={18} /> $100 helps fund a month of mentoring sessions</li></ul><blockquote><Quote size={22} /><p>When a young person has someone in their corner, the possibilities start to feel real.</p></blockquote></article>
-      <aside className="detail-sidebar"><div className="sidebar-card"><span className="eyebrow">Help this campaign grow</span><h3>Every contribution matters.</h3><ProgressBar raised={campaign.raised} goal={campaign.goal} /><p>Your gift supports learning opportunities shaped by local families and educators.</p><Link href="/donate-us" className="button button-green button-full">Give to this campaign <ArrowRight size={17} /></Link></div><div className="sidebar-card sidebar-contact"><ShieldCheck size={24} /><h3>Thoughtful giving</h3><p>We share regular updates so you can see the progress your support makes possible.</p></div></aside>
+      <article className="article-content"><LocalizedImg className="article-cover" src={campaign.image} alt="Children taking part in a community learning program" /><div className="article-meta"><span><T text={campaign.category} /></span><span><T text="Community-led since 2024" /></span></div><h2><T text="Every child deserves a place to wonder." /></h2><p><T text="For many children, a welcoming space to learn can make all the difference. This campaign helps local partners create safe, joyful places where young people can read, ask questions and find encouragement." /></p><p><T text="With neighbors leading the way, donations support books and supplies, after-school learning sessions and small improvements to shared spaces. Together, we can make sure every learner feels seen and supported." /></p><h3><T text="How your gift helps" /></h3><ul className="check-list"><li><CheckCircle2 size={18} /> <T text="$25 fills a shelf with new and pre-loved books" /></li><li><CheckCircle2 size={18} /> <T text="$50 provides hands-on learning materials" /></li><li><CheckCircle2 size={18} /> <T text="$100 helps fund a month of mentoring sessions" /></li></ul><blockquote><Quote size={22} /><p><T text="When a young person has someone in their corner, the possibilities start to feel real." /></p></blockquote></article>
+      <aside className="detail-sidebar"><div className="sidebar-card"><span className="eyebrow"><T text="Help this campaign grow" /></span><h3><T text="Every contribution matters." /></h3><ProgressBar raised={campaign.raised} goal={campaign.goal} /><p><T text="Your gift supports learning opportunities shaped by local families and educators." /></p><Link href="/donate-us" className="button button-green button-full"><T text="Give to this campaign" /> <ArrowRight size={17} /></Link></div><div className="sidebar-card sidebar-contact"><ShieldCheck size={24} /><h3><T text="Thoughtful giving" /></h3><p><T text="We share regular updates so you can see the progress your support makes possible." /></p></div></aside>
     </section></>
   );
 }
@@ -69,11 +70,10 @@ function DonatePage() {
         <div className="container relative">
           <div className="max-w-[760px]">
             <h1 className="mt-3 font-title text-[40px] font-extrabold leading-[1.06] tracking-[-0.045em] text-white sm:text-[54px] lg:text-[62px]">
-              Help community-led change <span className="text-[#ffc107]">grow.</span>
+              <T text="Help community-led change" /> <span className="text-[#ffc107]"><T text="grow." /></span>
             </h1>
             <p className="mb-0 mt-4 max-w-[650px] text-[14px] leading-7 text-white/75 sm:text-[16px]">
-              Your support helps RME continue work shaped around learning, awareness and
-              community development. Choose a gift that feels right for you.
+              <T text="Your support helps RME continue work shaped around learning, awareness and community development. Choose a gift that feels right for you." />
             </p>
           </div>
 
@@ -81,21 +81,21 @@ function DonatePage() {
             <DonationForm />
 
             <div className="relative min-h-[350px] overflow-hidden rounded-[24px] border border-white/15 bg-[#e8eee7] shadow-[0_20px_50px_rgba(0,0,0,0.2)] sm:min-h-[450px]">
-              <img
+              <LocalizedImg
                 src="/images/donationbanner/donationbanner-vertical.webp"
                 alt="Community members taking part in a local support activity"
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#12372e]/70 via-transparent to-transparent" />
               <div className="absolute left-5 top-5 h-32 w-36 overflow-hidden rounded-[18px] border-[5px] border-white shadow-xl sm:h-40 sm:w-44">
-                <img
+                <LocalizedImg
                   src="/images/donationbanner/donationbanner-top.webp"
                   alt="Children sharing a meal"
                   className="h-full w-full object-cover"
                 />
               </div>
               <div className="absolute bottom-5 right-5 h-32 w-40 overflow-hidden rounded-[18px] border-[5px] border-white shadow-xl sm:h-40 sm:w-48">
-                <img
+                <LocalizedImg
                   src="/images/donationbanner/donationbanner-bottom.webp"
                   alt="A child smiling"
                   className="h-full w-full object-cover"
@@ -106,7 +106,7 @@ function DonatePage() {
                   RME Society
                 </span>
                 <span className="mt-1 block font-title text-[14px] font-extrabold leading-snug sm:text-[16px]">
-                  Every act of care helps communities move forward.
+                  <T text="Every act of care helps communities move forward." />
                 </span>
               </div>
             </div>
@@ -118,11 +118,10 @@ function DonatePage() {
         <div className="container grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
           <div className="self-start lg:sticky lg:top-24">
             <h2 className="font-title text-[32px] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#12372e] sm:text-[44px]">
-              Support work rooted in community.
+              <T text="Support work rooted in community." />
             </h2>
             <p className="mb-0 mt-5 max-w-[440px] text-[16px] leading-8 text-[#55665e]">
-              Explore a few of RME&apos;s program areas and learn more about the work your
-              generosity can help sustain.
+              <T text="Explore a few of RME's program areas and learn more about the work your generosity can help sustain." />
             </p>
           </div>
 
@@ -134,13 +133,13 @@ function DonatePage() {
                   className="group block py-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00715d] sm:px-4 sm:hover:bg-[#f3f8f5]"
                 >
                   <h3 className="font-title text-[23px] font-extrabold leading-tight text-[#12372e] sm:text-[28px]">
-                    {program.title}
+                    <T text={program.title} />
                   </h3>
                   <p className="mb-4 mt-3 max-w-[620px] text-[15px] leading-7 text-[#55665e]">
-                    {program.description}
+                    <T text={program.description} />
                   </p>
                   <span className="text-[14px] font-extrabold text-[#00715d] underline decoration-[#ffc107] decoration-2 underline-offset-[6px] group-hover:decoration-4">
-                    Explore this program
+                    <T text="Explore this program" />
                   </span>
                 </Link>
               </li>
@@ -153,14 +152,14 @@ function DonatePage() {
         <div className="container flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div>
             <h2 className="mb-0 font-title text-[28px] font-extrabold leading-tight tracking-[-0.03em] text-[#12372e] sm:text-[36px]">
-              Questions about giving?
+              <T text="Questions about giving?" />
             </h2>
             <p className="mb-0 mt-2 text-[16px] leading-7 text-[#12372e]">
-              We would be glad to hear from you.
+              <T text="We would be glad to hear from you." />
             </p>
           </div>
           <Link href="/contact" className="button button-green">
-            Contact RME
+            <T text="Contact RME" />
           </Link>
         </div>
       </section>
@@ -180,13 +179,12 @@ function VolunteerPage() {
       <section className="relative z-10 bg-[#fffdfa] py-12 sm:py-16">
         <div className="container grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           <div>
-            <span className="eyebrow">Many ways to make a difference</span>
+            <span className="eyebrow"><T text="Many ways to make a difference" /></span>
             <h2 className="mt-2 font-title text-[32px] font-extrabold leading-tight tracking-[-0.035em] text-[#12372e] sm:text-[40px]">
-              There is a place for you here.
+              <T text="There is a place for you here." />
             </h2>
             <p className="mt-3 text-[14px] leading-7 text-[#69766f]">
-              RME volunteers can contribute to community activities in different ways. Tell us what
-              interests you, and we can start a conversation about a suitable opportunity.
+              <T text="RME volunteers can contribute to community activities in different ways. Tell us what interests you, and we can start a conversation about a suitable opportunity." />
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
               {[
@@ -195,13 +193,13 @@ function VolunteerPage() {
                 { title: "Community-led", copy: "Take part in work rooted in local needs." },
               ].map((item) => (
                 <div key={item.title} className="rounded-[16px] border border-[#eee8de] bg-white p-4">
-                  <strong className="font-title text-[14px] font-extrabold text-[#12372e]">{item.title}</strong>
-                  <p className="mb-0 mt-1 text-[12px] leading-5 text-[#748079]">{item.copy}</p>
+                  <strong className="font-title text-[14px] font-extrabold text-[#12372e]"><T text={item.title} /></strong>
+                  <p className="mb-0 mt-1 text-[12px] leading-5 text-[#748079]"><T text={item.copy} /></p>
                 </div>
               ))}
             </div>
             <div className="mt-7">
-              <h3 className="font-title text-[14px] font-extrabold text-[#12372e]">Explore our program areas</h3>
+              <h3 className="font-title text-[14px] font-extrabold text-[#12372e]"><T text="Explore our program areas" /></h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {programs.map((program) => (
                   <Link
@@ -209,7 +207,7 @@ function VolunteerPage() {
                     href={program.href}
                     className="rounded-full border border-[#dce8df] bg-[#f5f8f3] px-3 py-2 text-[11px] font-bold text-[#23634f] transition hover:border-[#00715d] hover:bg-[#eaf4ed]"
                   >
-                    {program.title}
+                    <T text={program.title} />
                   </Link>
                 ))}
               </div>
@@ -217,12 +215,12 @@ function VolunteerPage() {
           </div>
 
           <div className="rounded-[24px] border border-[#eee8de] bg-white p-5 shadow-[0_16px_40px_rgba(18,55,46,0.07)] sm:p-8">
-            <span className="eyebrow">Take the first step</span>
+            <span className="eyebrow"><T text="Take the first step" /></span>
             <h2 className="mb-2 mt-2 font-title text-[27px] font-extrabold tracking-[-0.03em] text-[#12372e] sm:text-[32px]">
-              Tell us what you are interested in
+              <T text="Tell us what you are interested in" />
             </h2>
             <p className="mb-6 text-[13px] leading-6 text-[#748079]">
-              A few details will help us understand how you would like to get involved.
+              <T text="A few details will help us understand how you would like to get involved." />
             </p>
             <MessageForm kind="volunteer" />
           </div>
@@ -268,13 +266,12 @@ function WorkWithUsPage() {
       <section className="relative z-10 bg-[#fffdfa] py-12 sm:py-16">
         <div className="container">
           <div className="mx-auto max-w-[650px] text-center">
-            <span className="eyebrow">Find your way to take part</span>
+            <span className="eyebrow"><T text="Find your way to take part" /></span>
             <h2 className="mt-2 font-title text-[32px] font-extrabold tracking-[-0.035em] text-[#12372e] sm:text-[42px]">
-              Good work grows through connection.
+              <T text="Good work grows through connection." />
             </h2>
             <p className="mt-3 text-[14px] leading-7 text-[#69766f]">
-              Whether you want to contribute your time, explore a partnership or learn about a
-              program, we would be glad to hear from you.
+              <T text="Whether you want to contribute your time, explore a partnership or learn about a program, we would be glad to hear from you." />
             </p>
           </div>
           <div className="mt-9 grid gap-4 md:grid-cols-3">
@@ -286,13 +283,13 @@ function WorkWithUsPage() {
                 <span className="mb-5 grid h-12 w-12 place-items-center rounded-[15px] bg-[#eaf4ed] text-[#00715d] transition-colors group-hover:bg-[#ffc107] group-hover:text-[#12372e]">
                   <Icon size={22} />
                 </span>
-                <h3 className="font-title text-[19px] font-extrabold text-[#12372e]">{title}</h3>
-                <p className="mb-6 mt-2 text-[13px] leading-6 text-[#6b7771]">{copy}</p>
+                <h3 className="font-title text-[19px] font-extrabold text-[#12372e]"><T text={title} /></h3>
+                <p className="mb-6 mt-2 text-[13px] leading-6 text-[#6b7771]"><T text={copy} /></p>
                 <Link
                   href={href}
                   className="mt-auto inline-flex items-center gap-2 text-[12px] font-extrabold text-[#00715d]"
                 >
-                  {action} <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  <T text={action} /> <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
                 </Link>
               </article>
             ))}
@@ -302,13 +299,13 @@ function WorkWithUsPage() {
       <section className="bg-[#12372e] py-10 text-white sm:py-12">
         <div className="container flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <span className="eyebrow eyebrow-light">Start a conversation</span>
+            <span className="eyebrow eyebrow-light"><T text="Start a conversation" /></span>
             <h2 className="mb-0 mt-2 font-title text-[24px] font-extrabold sm:text-[30px]">
-              Have an idea or question?
+              <T text="Have an idea or question?" />
             </h2>
           </div>
           <Link href="/contact" className="button button-green">
-            Contact RME <Mail size={16} />
+            <T text="Contact RME" /> <Mail size={16} />
           </Link>
         </div>
       </section>
@@ -322,20 +319,20 @@ function EventsPage() {
 
 function EventDetailPage() {
   const event = events[0];
-  return <><PageHero title={event.title} eyebrow="Community event" imageUrl={event.image} /><section className="section-pad container detail-layout"><article className="article-content"><img className="article-cover" src={event.image} alt="Neighbors sharing a meal at a community gathering" /><div className="event-detail-facts"><span><CalendarDays size={17} /> Saturday, June 14 · 12:00–3:00 pm</span><span><MapPin size={17} /> {event.place}</span><span><Clock3 size={17} /> Doors open at 11:45 am</span></div><h2>Good food tastes even better together.</h2><p>Join neighbors for an afternoon of shared dishes, music and conversation. Bring a favorite recipe if you like; there will be plenty to enjoy either way.</p><p>All ages are welcome. The venue is wheelchair accessible, and vegetarian options will be available.</p><Link className="button button-green" href="/contact">Save your place <ArrowRight size={17} /></Link></article><aside className="detail-sidebar"><div className="sidebar-card"><span className="eyebrow">You are invited</span><h3>Come as you are.</h3><p>Free to attend. Donations are welcome but never expected.</p><Link href="/contact" className="button button-green button-full">Ask a question <ArrowRight size={17} /></Link></div></aside></section></>;
+  return <><PageHero title={event.title} eyebrow="Community event" imageUrl={event.image} /><section className="section-pad container detail-layout"><article className="article-content"><LocalizedImg className="article-cover" src={event.image} alt="Neighbors sharing a meal at a community gathering" /><div className="event-detail-facts"><span><CalendarDays size={17} /> <T text="Saturday, June 14 · 12:00–3:00 pm" /></span><span><MapPin size={17} /> <T text={event.place} /></span><span><Clock3 size={17} /> <T text="Doors open at 11:45 am" /></span></div><h2><T text="Good food tastes even better together." /></h2><p><T text="Join neighbors for an afternoon of shared dishes, music and conversation. Bring a favorite recipe if you like; there will be plenty to enjoy either way." /></p><p><T text="All ages are welcome. The venue is wheelchair accessible, and vegetarian options will be available." /></p><Link className="button button-green" href="/contact"><T text="Save your place" /> <ArrowRight size={17} /></Link></article><aside className="detail-sidebar"><div className="sidebar-card"><span className="eyebrow"><T text="You are invited" /></span><h3><T text="Come as you are." /></h3><p><T text="Free to attend. Donations are welcome but never expected." /></p><Link href="/contact" className="button button-green button-full"><T text="Ask a question" /> <ArrowRight size={17} /></Link></div></aside></section></>;
 }
 
 function BlogPage({ grid = false }: { grid?: boolean }) {
-  return <><PageHero title="Notes from around here." eyebrow="Stories and updates" imageUrl={image("photo-1529156069898-49953e39b3ac")} /><section className="section-pad container"><div className="section-topline"><SectionHeading eyebrow="The latest from our neighbors" title="Good things worth sharing." /><Link className="text-link" href="/blog-grid">{grid ? "List view" : "Explore the grid"} <ArrowRight size={16} /></Link></div><StoryGrid /></section></>;
+  return <><PageHero title="Notes from around here." eyebrow="Stories and updates" imageUrl={image("photo-1529156069898-49953e39b3ac")} /><section className="section-pad container"><div className="section-topline"><SectionHeading eyebrow="The latest from our neighbors" title="Good things worth sharing." /><Link className="text-link" href="/blog-grid"><T text={grid ? "List view" : "Explore the grid"} /> <ArrowRight size={16} /></Link></div><StoryGrid /></section></>;
 }
 
 function BlogDetailPage() {
   const story = stories[0];
-  return <><PageHero title={story.title} eyebrow={`${story.category} · ${story.date}`} imageUrl={story.image} /><section className="section-pad container detail-layout"><article className="article-content"><img className="article-cover" src={story.image} alt="A community garden cared for by local volunteers" /><div className="article-meta"><span>{story.category}</span><span>{story.date}</span></div><h2>A shared patch of earth can bring a whole block closer.</h2><p>On a quiet corner, a few neighbors turned an unused patch of ground into a place to grow herbs, vegetables and friendships. The garden is now an open invitation: come by, learn something and take home what is ready.</p><p>Each week, volunteers meet to care for the beds. Young gardeners help choose what to plant, and older neighbors pass along the tips they have gathered over a lifetime.</p><blockquote><Quote size={22} /><p>We came for the tomatoes. We stayed because this feels like our place.</p></blockquote><h3>Growing something together</h3><p>{brand.name} helped connect the first group of neighbors with tools, starter plants and a local garden mentor. The people who use the garden now guide what happens next.</p><Link href="/our-causes" className="button button-outline">Explore our campaigns <ArrowRight size={17} /></Link></article><aside className="detail-sidebar"><div className="sidebar-card"><span className="eyebrow">More good work</span><h3>Find a way to join in.</h3><p>Support local projects or lend a hand at an upcoming gathering.</p><Link href="/become-volunteer" className="button button-green button-full">Volunteer with us <ArrowRight size={17} /></Link></div></aside></section></>;
+  return <><PageHero title={story.title} eyebrow={<><T text={story.category} /> · <T text={story.date} /></>} imageUrl={story.image} /><section className="section-pad container detail-layout"><article className="article-content"><LocalizedImg className="article-cover" src={story.image} alt="A community garden cared for by local volunteers" /><div className="article-meta"><span><T text={story.category} /></span><span><T text={story.date} /></span></div><h2><T text="A shared patch of earth can bring a whole block closer." /></h2><p><T text="On a quiet corner, a few neighbors turned an unused patch of ground into a place to grow herbs, vegetables and friendships. The garden is now an open invitation: come by, learn something and take home what is ready." /></p><p><T text="Each week, volunteers meet to care for the beds. Young gardeners help choose what to plant, and older neighbors pass along the tips they have gathered over a lifetime." /></p><blockquote><Quote size={22} /><p><T text="We came for the tomatoes. We stayed because this feels like our place." /></p></blockquote><h3><T text="Growing something together" /></h3><p><T text="RME Society helped connect the first group of neighbors with tools, starter plants and a local garden mentor. The people who use the garden now guide what happens next." /></p><Link href="/our-causes" className="button button-outline"><T text="Explore our campaigns" /> <ArrowRight size={17} /></Link></article><aside className="detail-sidebar"><div className="sidebar-card"><span className="eyebrow"><T text="More good work" /></span><h3><T text="Find a way to join in." /></h3><p><T text="Support local projects or lend a hand at an upcoming gathering." /></p><Link href="/become-volunteer" className="button button-green button-full"><T text="Volunteer with us" /> <ArrowRight size={17} /></Link></div></aside></section></>;
 }
 
 function FAQPage() {
-  return <><PageHero title="Good questions, clear answers." eyebrow="Here to help" imageUrl={image("photo-1529156069898-49953e39b3ac")} /><section className="section-pad container faq-layout"><div><SectionHeading eyebrow="Frequently asked" title="A few things people often wonder." /><p>Have another question? Reach us and a real person from our team will be glad to help.</p><Link className="text-link" href="/contact">Get in touch <ArrowRight size={16} /></Link></div><FAQList items={faqs} /></section><DonationBanner /></>;
+  return <><PageHero title="Good questions, clear answers." eyebrow="Here to help" imageUrl={image("photo-1529156069898-49953e39b3ac")} /><section className="section-pad container faq-layout"><div><SectionHeading eyebrow="Frequently asked" title="A few things people often wonder." /><p><T text="Have another question? Reach us and a real person from our team will be glad to help." /></p><Link className="text-link" href="/contact"><T text="Get in touch" /> <ArrowRight size={16} /></Link></div><FAQList items={faqs} /></section><DonationBanner /></>;
 }
 
 function ContactPage() {
@@ -347,7 +344,7 @@ function TeamPage() {
 }
 
 function TeamDetailPage() {
-  return <><PageHero title={team[0].name} eyebrow={team[0].role} imageUrl={team[0].image} /><section className="section-pad container split-section"><div className="split-photo"><img src={team[0].image} alt={team[0].name} /></div><div><SectionHeading eyebrow="Community partnerships" title="Listening is where the good work begins." /><p>Amara works with residents, local groups and small businesses to turn neighborhood ideas into supported projects. Her favorite part of the role is seeing a new connection become a lasting partnership.</p><Link href="/contact" className="button button-green">Connect with our team <ArrowRight size={17} /></Link></div></section></>;
+  return <><PageHero title={team[0].name} eyebrow={team[0].role} imageUrl={team[0].image} /><section className="section-pad container split-section"><div className="split-photo">  <LocalizedImg src={team[0].image} alt={team[0].name} /></div><div><SectionHeading eyebrow="Community partnerships" title="Listening is where the good work begins." /><p><T text="Amara works with residents, local groups and small businesses to turn neighborhood ideas into supported projects. Her favorite part of the role is seeing a new connection become a lasting partnership." /></p><Link href="/contact" className="button button-green"><T text="Connect with our team" /> <ArrowRight size={17} /></Link></div></section></>;
 }
 
 function ShopPage() {
@@ -356,11 +353,11 @@ function ShopPage() {
     { name: "Grow Together Tote", price: "$18", image: image("photo-1590874103328-eac38a683ce7", 900) },
     { name: "Neighborly Recipe Cards", price: "$9", image: image("photo-1490645935967-10de6ba17061", 900) },
   ];
-  return <><PageHero title="A little something with a lot of heart." eyebrow="Community shop" imageUrl={image("photo-1523275335684-37898b6baf30")} /><section className="section-pad container"><SectionHeading eyebrow="Made to share" title="Small keepsakes, big community spirit." copy="Every purchase supports local programs. This sample shop is a front-end demonstration." /><div className="product-grid">{products.map((product) => <article className="product-card" key={product.name}><img src={product.image} alt={product.name} loading="lazy" /><h3>{product.name}</h3><span>{product.price}</span><Link className="button button-outline" href="/product-details">See details <ArrowRight size={16} /></Link></article>)}</div></section></>;
+  return <><PageHero title="A little something with a lot of heart." eyebrow="Community shop" imageUrl={image("photo-1523275335684-37898b6baf30")} /><section className="section-pad container"><SectionHeading eyebrow="Made to share" title="Small keepsakes, big community spirit." copy="Every purchase supports local programs. This sample shop is a front-end demonstration." /><div className="product-grid">{products.map((product) => <article className="product-card" key={product.name}><LocalizedImg src={product.image} alt={product.name} loading="lazy" /><h3><T text={product.name} /></h3><span>{product.price}</span><Link className="button button-outline" href="/product-details"><T text="See details" /> <ArrowRight size={16} /></Link></article>)}</div></section></>;
 }
 
 function ProductPage() {
-  return <><PageHero title={`${brand.name} Field Notes`} eyebrow="Community shop" imageUrl={image("photo-1455390582262-044cdead277a")} /><section className="section-pad container product-detail"><img src={image("photo-1455390582262-044cdead277a")} alt="A notebook ready for new ideas" /><div><span className="eyebrow">Made for ideas worth keeping</span><h2>A notebook for your next good idea.</h2><p>A compact, recycled-paper notebook for sketches, lists and the little plans that make a neighborhood feel more connected.</p><strong className="product-price">$12</strong><p className="form-note">Product orders are not processed in this demo.</p><AddToCartButton /></div></section></>;
+  return <><PageHero title={`${brand.name} Field Notes`} eyebrow="Community shop" imageUrl={image("photo-1455390582262-044cdead277a")} /><section className="section-pad container product-detail"><LocalizedImg src={image("photo-1455390582262-044cdead277a")} alt="A notebook ready for new ideas" /><div><span className="eyebrow"><T text="Made for ideas worth keeping" /></span><h2><T text="A notebook for your next good idea." /></h2><p><T text="A compact, recycled-paper notebook for sketches, lists and the little plans that make a neighborhood feel more connected." /></p><strong className="product-price">$12</strong><p className="form-note"><T text="Product orders are not processed in this demo." /></p><AddToCartButton /></div></section></>;
 }
 
 function CartPage({ checkout = false }: { checkout?: boolean }) {
@@ -506,18 +503,18 @@ function GalleryPage() {
       <div className="container grid items-center gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
         <Reveal className="relative z-10">
           <h1 className="mt-5 max-w-[560px] text-[42px] font-extrabold leading-[1.05] tracking-[-0.05em] text-[#12372e] sm:text-[56px] lg:text-[62px]">
-            A community,
-            <span className="mt-2 block text-[#d9a600]">seen in moments.</span>
+            <T text="A community," />
+            <span className="mt-2 block text-[#d9a600]"><T text="seen in moments." /></span>
           </h1>
           <p className="mt-6 max-w-[490px] text-[16px] leading-8 text-[#5b6963]">
-            A visual glimpse of the people, learning and programs that shape RME’s work.
+            <T text="A visual glimpse of the people, learning and programs that shape RME’s work." />
           </p>
           <Link href="/#programs" className="button button-green mt-7">
-            Explore our programs <ArrowRight size={17} />
+            <T text="Explore our programs" /> <ArrowRight size={17} />
           </Link>
           <div className="mt-10 flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.14em] text-[#718078]">
             <span className="h-px w-9 bg-[#d6aa25]" />
-            People · Learning · Community
+            <T text="People · Learning · Community" />
           </div>
         </Reveal>
 
@@ -547,10 +544,10 @@ function GalleryPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#102d25]/80 via-[#102d25]/5 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100" />
                   <figcaption className="absolute inset-x-0 bottom-0 flex translate-y-2 flex-col p-4 text-white opacity-90 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:p-5">
                     <span className="mb-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#ffd34f] sm:text-[10px]">
-                      {imageItem.category}
+                      <T text={imageItem.category} />
                     </span>
                     <span className="text-[15px] font-extrabold leading-tight sm:text-[18px]">
-                      {imageItem.title}
+                      <T text={imageItem.title} />
                     </span>
                   </figcaption>
                 </figure>
@@ -576,10 +573,10 @@ function GalleryPage() {
               <section key={gallery.title} className="program-gallery-event border-b border-[#e7e5dc] px-5 py-8 last:border-b-0 sm:px-8 sm:py-10">
                 <Reveal className="mb-5">
                   <h3 className="border-l-[5px] border-[#12372e] pl-3 text-[23px] font-extrabold leading-tight text-[#12372e] sm:text-[27px]">
-                    {gallery.title}
+                  <T text={gallery.title} />
                   </h3>
                   <p className="mb-0 mt-2 pl-[17px] text-[13px] font-semibold text-[#7b8a83]">
-                    {gallery.focus}
+                    <T text={gallery.focus} />
                   </p>
                 </Reveal>
                 <div className="program-event-gallery" data-count={gallery.images.length}>
@@ -598,7 +595,7 @@ function GalleryPage() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#102d25]/75 via-transparent to-transparent" />
                         <figcaption className="absolute inset-x-0 bottom-0 p-4 text-[14px] font-extrabold text-white sm:text-[16px]">
-                          {galleryImage.caption}
+                          <T text={galleryImage.caption} />
                         </figcaption>
                       </figure>
                     </Reveal>
@@ -614,18 +611,14 @@ function GalleryPage() {
 }
 
 function ProgramImagePlaceholder({
-  programTitle,
   label,
   className = "",
 }: {
-  programTitle: string;
   label: string;
   className?: string;
 }) {
   return (
     <div
-      role="img"
-      aria-label={`${label} photo placeholder for ${programTitle}`}
       className={`group relative flex min-h-[220px] items-center justify-center overflow-hidden rounded-[24px] border border-dashed border-[#b8c9bd] bg-[#edf1e9] p-6 text-center ${className}`}
     >
       <div
@@ -641,9 +634,9 @@ function ProgramImagePlaceholder({
           <ImagePlus size={25} strokeWidth={1.7} />
         </span>
         <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#497064]">
-          Image placeholder
+          <T text="Image placeholder" />
         </span>
-        <span className="mt-1 text-[14px] font-bold text-[#12372e]">{label}</span>
+        <span className="mt-1 text-[14px] font-bold text-[#12372e]"><T text={label} /></span>
       </div>
     </div>
   );
@@ -658,23 +651,23 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
         <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-32 -z-10 h-[520px] w-[520px] rounded-full border border-[#d6bd69]/35" />
         <div className="container grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal className="relative z-10">
-            <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-[12px] font-semibold text-[#718078]">
-              <Link href="/" className="transition-colors hover:text-[#12372e]">Home</Link>
+            <nav className="mb-8 flex flex-wrap items-center gap-2 text-[12px] font-semibold text-[#718078]">
+              <Link href="/" className="transition-colors hover:text-[#12372e]"><T text="Home" /></Link>
               <span aria-hidden="true">/</span>
-              <Link href="/#programs" className="transition-colors hover:text-[#12372e]">Programs</Link>
+              <Link href="/#programs" className="transition-colors hover:text-[#12372e]"><T text="Programs" /></Link>
               <span aria-hidden="true">/</span>
-              <span aria-current="page" className="text-[#12372e]">{program.title}</span>
+              <span aria-current="page" className="text-[#12372e]"><T text={program.title} /></span>
             </nav>
            
             <h1 className="mt-5 max-w-[650px] text-[42px] font-extrabold leading-[1.05] tracking-[-0.05em] text-[#12372e] sm:text-[56px] lg:text-[62px]">
-              {program.title}
+              <T text={program.title} />
             </h1>
             <p className="mt-6 max-w-[560px] text-[17px] leading-8 text-[#5b6963]">
-              {program.description}
+              <T text={program.description} />
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="button button-green">Ask about this program <ArrowRight size={17} /></Link>
-              <Link href="/#programs" className="button button-outline">All programs</Link>
+              <Link href="/contact" className="button button-green"><T text="Ask about this program" /> <ArrowRight size={17} /></Link>
+              <Link href="/#programs" className="button button-outline"><T text="All programs" /></Link>
             </div>
           </Reveal>
 
@@ -691,14 +684,17 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
               </div>
             ) : (
               <ProgramImagePlaceholder
-                programTitle={program.title}
                 label="Add a featured program photo"
                 className="min-h-[350px] sm:min-h-[470px]"
               />
             )}
             <div className="absolute -bottom-4 left-5 rounded-2xl bg-[#12372e] px-5 py-4 text-white shadow-[0_12px_35px_rgba(18,55,46,0.18)] sm:left-8">
-              <span className="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#ffc107]">Program focus</span>
-              <span className="mt-1 block max-w-[260px] text-[14px] font-semibold">{program.focusPoints.slice(0, 2).join(" · ")}</span>
+              <span className="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#ffc107]"><T text="Program focus" /></span>
+              <span className="mt-1 block max-w-[260px] text-[14px] font-semibold">
+                {program.focusPoints.slice(0, 2).map((point, index) => (
+                  <span key={point}>{index > 0 && " · "}<T text={point} /></span>
+                ))}
+              </span>
             </div>
           </Reveal>
         </div>
@@ -707,22 +703,22 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
       <section className="bg-white py-16 sm:py-20">
         <div className="container grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <Reveal>
-            <span className="eyebrow">Program overview</span>
+            <span className="eyebrow"><T text="Program overview" /></span>
             <h2 className="mt-3 font-title text-[36px] font-extrabold leading-tight text-[#12372e] sm:text-[46px]">
-              A closer look at {program.title}.
+              <T text="A closer look at" /> <T text={program.title} />.
             </h2>
             <p className="mt-5 text-[16px] leading-8 text-[#5b6963]">
-              {program.description}
+              <T text={program.description} />
             </p>
           </Reveal>
           <Reveal>
             <div className="rounded-[24px] bg-[#12372e] p-7 text-white sm:p-9">
-              <span className="eyebrow eyebrow-light">Areas of focus</span>
+              <span className="eyebrow eyebrow-light"><T text="Areas of focus" /></span>
               <ul className="mt-6 space-y-4">
                 {program.focusPoints.map((point) => (
                   <li key={point} className="flex items-start gap-3 text-[15px] font-semibold leading-6 text-white/85">
                     <CheckCircle2 size={19} className="mt-0.5 shrink-0 text-[#ffc107]" />
-                    {point}
+                    <T text={point} />
                   </li>
                 ))}
               </ul>
@@ -737,7 +733,7 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
             <Reveal className="mb-10 max-w-[740px]">
               <SectionHeading
                 eyebrow="From RME’s 2026 organisational profile"
-                title={`Programme records: ${program.title}`}
+                title={<><T text="Programme records:" /> <T text={program.title} /></>}
                 copy="Selected activities and reported observations from RME’s project records."
               />
             </Reveal>
@@ -757,9 +753,9 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
                       </div>
                     )}
                     <div className="p-6 sm:p-7">
-                      <span className="eyebrow">{detail.period}</span>
-                      <h3 className="mb-3 mt-3 text-[20px] font-extrabold leading-tight text-[#12372e]">{detail.title}</h3>
-                      <p className="mb-0 text-[14px] leading-7 text-[#5b6963]">{detail.copy}</p>
+                      <span className="eyebrow"><T text={detail.period} /></span>
+                      <h3 className="mb-3 mt-3 text-[20px] font-extrabold leading-tight text-[#12372e]"><T text={detail.title} /></h3>
+                      <p className="mb-0 text-[14px] leading-7 text-[#5b6963]"><T text={detail.copy} /></p>
                     </div>
                   </article>
                 </Reveal>
@@ -774,7 +770,7 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
           <Reveal className="mb-10">
             <SectionHeading
               eyebrow="Photo gallery"
-              title={`Moments from ${program.title}`}
+              title={<><T text="Moments from" /> <T text={program.title} /></>}
               copy="Add more programme photos here to build on the selected moments shown above."
             />
           </Reveal>
@@ -782,7 +778,6 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
             {["Featured activity", "People and participation", "Program in action"].map((label, index) => (
               <Reveal key={label} className={index === 0 ? "sm:col-span-2 lg:col-span-1" : ""}>
                 <ProgramImagePlaceholder
-                  programTitle={program.title}
                   label={label}
                   className={index === 0 ? "min-h-[280px] sm:min-h-[360px] lg:min-h-[300px]" : "min-h-[280px]"}
                 />
@@ -797,17 +792,17 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
           <div className="relative overflow-hidden rounded-[28px] bg-[#12372e] px-7 py-10 text-white sm:px-10 lg:flex lg:items-center lg:justify-between lg:px-14 lg:py-12">
             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full border border-white/10" />
             <div className="relative max-w-[620px]">
-              <span className="eyebrow eyebrow-light">Get involved</span>
+              <span className="eyebrow eyebrow-light"><T text="Get involved" /></span>
               <h2 className="mt-3 font-title text-[32px] font-extrabold leading-tight text-white sm:text-[40px]">
-                Interested in {program.title}?
+                <T text="Interested in" /> <T text={program.title} />?
               </h2>
               <p className="mb-0 mt-3 text-[15px] leading-7 text-white/75">
-                Contact RME to learn more about this program or ways to support the work.
+                <T text="Contact RME to learn more about this program or ways to support the work." />
               </p>
             </div>
             <div className="relative mt-7 flex flex-wrap gap-3 lg:mt-0">
-              <Link href="/contact" className="button button-gold">Contact RME <ArrowRight size={17} /></Link>
-              <Link href="/become-volunteer" className="button border-white/35 text-white hover:bg-white hover:text-[#12372e]">Volunteer</Link>
+              <Link href="/contact" className="button button-gold"><T text="Contact RME" /> <ArrowRight size={17} /></Link>
+              <Link href="/become-volunteer" className="button border-white/35 text-white hover:bg-white hover:text-[#12372e]"><T text="Volunteer" /></Link>
             </div>
           </div>
         </Reveal>
@@ -817,11 +812,11 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
 }
 
 function PolicyPage({ privacy = false }: { privacy?: boolean }) {
-  return <><PageHero title={privacy ? "Privacy, plainly explained." : "A few shared guidelines."} eyebrow={`${brand.name} information`} /><section className="section-pad container policy-copy"><h2>{privacy ? "Your information matters." : "Using this community website."}</h2><p>This sample page gives the project a clear place for its policy information. Replace this section with reviewed, organization-specific text before publishing.</p><h3>{privacy ? "Information you choose to share" : "Community standards"}</h3><p>Information entered into demo forms on this site is not sent to a server. A live organization should explain what it collects, why it is collected and how visitors can contact the team with questions.</p><h3>Contact</h3><p>Questions about this sample content? Email {brand.email}.</p></section></>;
+  return <><PageHero title={privacy ? "Privacy, plainly explained." : "A few shared guidelines."} eyebrow={`${brand.name} information`} /><section className="section-pad container policy-copy"><h2><T text={privacy ? "Your information matters." : "Using this community website."} /></h2><p><T text="This sample page gives the project a clear place for its policy information. Replace this section with reviewed, organization-specific text before publishing." /></p><h3><T text={privacy ? "Information you choose to share" : "Community standards"} /></h3><p><T text="Information entered into demo forms on this site is not sent to a server. A live organization should explain what it collects, why it is collected and how visitors can contact the team with questions." /></p><h3><T text="Contact" /></h3><p><T text="Questions about this sample content? Email" /> {brand.email}.</p></section></>;
 }
 
 function NotFoundPage() {
-  return <><PageHero title="That page took a different path." eyebrow="Page not found" /><section className="section-pad container not-found"><p>Try one of the community links below to find your way.</p><Link href="/" className="button button-green">Back to home <ArrowRight size={17} /></Link></section></>;
+  return <><PageHero title="That page took a different path." eyebrow="Page not found" /><section className="section-pad container not-found"><p><T text="Try one of the community links below to find your way." /></p><Link href="/" className="button button-green"><T text="Back to home" /> <ArrowRight size={17} /></Link></section></>;
 }
 
 export function SitePage({ slug }: { slug: string }) {

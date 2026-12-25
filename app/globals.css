@@ -449,7 +449,8 @@ textarea.text-field { resize: vertical; }
   .nav-menu { position: static; display: none; width: 100%; padding: 4px 10px; border: 0; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
   .nav-group.is-expanded .nav-menu { display: block; transform: none; }
   .nav-menu a { padding-block: 9px; }
-  .nav-actions { display: none; }
+  .nav-actions { display: flex; margin-left: 0; }
+  .header-donate-link { display: none !important; }
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-grid img { height: 220px; }
   .home-hero { min-height: 590px; background-position: 58% center !important; }

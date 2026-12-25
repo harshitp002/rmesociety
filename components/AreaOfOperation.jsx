@@ -80,7 +80,8 @@ export default function AreaOfOperation() {
   const s = box[2] / FULL[2];
   const select = (i) => { setActive(i); setZoom(true); };
   const shown = hover ?? active;
-  const [key, shownName] = locations[shown];
+  const [key, shownNameEnglish] = locations[shown];
+  const shownName = t(shownNameEnglish);
   const [tipX, tipY] = places[key].at;
   const tipWidth = (shownName.length * 6.6 + 20) * s;
   const hoverProps = (i) => ({
@@ -101,7 +102,7 @@ export default function AreaOfOperation() {
             <svg viewBox={box.join(" ")} className="mt-10 h-auto w-full lg:h-0 lg:flex-1" role="group" aria-label={t("Map of India showing RME programme locations")}>
               {states.map((st) => (
                 <path key={st.name} d={st.d} fill={fillFor[st.name] || "#c5ddd7"} stroke="#ffffff" strokeWidth={0.8 * s}>
-                  <title>{st.name}</title>
+                  <title>{t(st.name)}</title>
                 </path>
               ))}
               {places[key].d && <path d={places[key].d} fill="#ffc107" />}
@@ -109,7 +110,7 @@ export default function AreaOfOperation() {
                 const [x, y] = places[k].at;
                 const on = i === shown;
                 return (
-                  <g {...hoverProps(i)} key={k} role="button" tabIndex={0} aria-label={`Show ${label}`} aria-pressed={on}
+                  <g {...hoverProps(i)} key={k} role="button" tabIndex={0} aria-label={`${t("Show")} ${t(label)}`} aria-pressed={on}
                     onClick={() => select(i)}
                     onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i); } }}
                     className="cursor-pointer">
@@ -166,7 +167,7 @@ export default function AreaOfOperation() {
                     <li key={k} className="border-b border-[#12372e]/10">
                       <button type="button" onClick={() => select(i)} aria-pressed={i === active} {...hoverProps(i)}
                         className={`grid w-full gap-x-4 rounded-[10px] px-3 py-2.5 text-left transition-colors sm:grid-cols-[130px_1fr] sm:items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#12635b] ${on ? "bg-[#12372e] text-white" : "hover:bg-[#eef6f4]"}`}>
-                        <span className="text-[15px] font-extrabold">{label.replace(", Delhi", "")}</span>
+                        <span className="text-[15px] font-extrabold">{t(label.replace(", Delhi", ""))}</span>
                         <span className={`text-[13px] leading-5 ${on ? "text-white/85" : "text-[#4d5f57]"}`}>{t(text)}</span>
                       </button>
                     </li>

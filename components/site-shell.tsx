@@ -8,10 +8,12 @@ import { brand, navGroups, programs } from "@/content/site-data";
 import { useLocale } from "@/components/locale-provider";
 
 function Brand() {
+  const { t } = useLocale();
+
   return (
     <Link
       href="/"
-      aria-label={`${brand.name} home`}
+      aria-label={`${brand.name} ${t("Home")}`}
       className="flex min-w-0 items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#12372e]"
     >
       <Image
@@ -54,24 +56,65 @@ export function SiteHeader() {
         <button className="icon-button mobile-toggle" aria-label={t(menuOpen ? "Close menu" : "Open menu")} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X /> : <Menu />}
         </button>
-        <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
-          {/* <Link className="nav-home" href="/" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>Home</Link> */}
+        <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label={t("Main navigation")}>
+          <Link className="nav-home" href="/" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Home")}</Link>
           <Link href="/about" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("About Us")}</Link>
           {navGroups.filter((group) => group.label === "Programs").map(renderNavGroup)}
           <Link href="/gallery" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Gallery")}</Link>
           <Link href="/events" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Events")}</Link>
           {navGroups.filter((group) => group.label === "Contact Us").map(renderNavGroup)}
-          <button
-            type="button"
-            onClick={() => setLocale(locale === "en" ? "hi" : "en")}
-            aria-label={t(locale === "en" ? "Switch to Hindi" : "Switch to English")}
-            className="nav-trigger !w-auto !justify-center !px-3 !py-2"
-          >
-            {locale === "en" ? "हिन्दी" : "English"}
-          </button>
         </nav>
-        <div className="nav-actions">
-          <Link href="/donate-us" className="button button-small button-gold">{t("Donate Now")} <ArrowRight size={16} /></Link>
+        <div className="nav-actions flex items-center gap-3">
+            <div
+  className="relative"
+  onBlur={(e) => {
+    if (!e.currentTarget.contains(e.relatedTarget) && expandedGroup === "language") {
+      setExpandedGroup(null);
+    }
+  }}
+  onKeyDown={(e) => e.key === "Escape" && setExpandedGroup(null)}
+>
+  <button
+    type="button"
+    aria-expanded={expandedGroup === "language"}
+    onClick={() => setExpandedGroup(expandedGroup === "language" ? null : "language")}
+    className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#12372e] px-3 py-2 text-[14px] font-bold text-[#12372e] transition-colors hover:border-[#00715d] hover:text-[#00715d]"
+  >
+    {locale === "en" ? "English" : "हिन्दी"}
+    <ChevronDown
+      size={14}
+      className={`transition-transform ${expandedGroup === "language" ? "rotate-180" : ""}`}
+    />
+  </button>
+
+  {expandedGroup === "language" && (
+    <div className="absolute right-0 top-full z-50 mt-3 min-w-[180px] rounded-xl border border-[#12372e]/10 bg-white py-2 shadow-[0_18px_40px_rgba(18,55,46,0.14)]">
+      {(["en", "hi"] as const).map((code) => (
+        <button
+          key={code}
+          type="button"
+          lang={code}
+          aria-current={locale === code}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => {
+            setLocale(code);
+            setMenuOpen(false);
+            setExpandedGroup(null);
+          }}
+          className={`block w-full px-5 py-2.5 text-left text-[14px] font-semibold hover:bg-[#f3f8f5] hover:text-[#00715d] ${
+            locale === code ? "text-[#00715d]" : "text-[#12372e]"
+          }`}
+        >
+          {code === "en" ? "English" : "हिन्दी"}
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+
+          <Link href="/donate-us" className="header-donate-link button button-small button-gold whitespace-nowrap">
+            {t("Donate Now")} <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
     </header>

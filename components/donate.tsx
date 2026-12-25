@@ -112,12 +112,12 @@ export default function DonateBanner() {
           </div>
 
           <div data-reveal className="pop relative z-10 ml-16 mt-12 h-[490px] overflow-hidden rounded-2xl border-[7px] border-white shadow-xl sm:ml-20">
-            <img src="/images/donationbanner/donationbanner-vertical.webp" alt="Helping poor people" className="h-full w-full object-cover grayscale" />
+            <img src="/images/donationbanner/donationbanner-vertical.webp" alt={t("Helping poor people")} className="h-full w-full object-cover grayscale" />
             <div className="absolute inset-0 bg-[#087a65]/30" />
           </div>
 
           <div data-reveal className="pop float absolute left-0 top-0 z-20 h-[215px] w-[220px] overflow-hidden rounded-2xl border-[7px] border-white shadow-xl">
-            <img src="/images/donationbanner/donationbanner-top.webp" alt="Children receiving food" className="h-full w-full object-cover" />
+            <img src="/images/donationbanner/donationbanner-top.webp" alt={t("Children receiving food")} className="h-full w-full object-cover" />
           </div>
 
           <div data-reveal className="absolute -left-1 top-[210px] z-30 flex h-[430px] w-[85px] items-center justify-center rounded-2xl border-b-4 border-[#f8bc08] bg-[#087a65] shadow-lg">
@@ -128,7 +128,7 @@ export default function DonateBanner() {
           </div>
 
           <div data-reveal className="pop float absolute bottom-0 right-0 z-20 h-[205px] w-[220px] overflow-hidden rounded-2xl border-[7px] border-white shadow-xl">
-            <img src="/images/donationbanner/donationbanner-bottom.webp" alt="Happy child" className="h-full w-full object-cover" />
+            <img src="/images/donationbanner/donationbanner-bottom.webp" alt={t("Happy child")} className="h-full w-full object-cover" />
           </div>
 
           <svg className="absolute -right-2 top-0 w-[200px] text-[#087a65]" viewBox="0 0 200 30" fill="none">

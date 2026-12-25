@@ -92,6 +92,7 @@ export default function VolunteerDonation() {
   const [videoOpen, setVideoOpen] = useState(false);
   const [show, setShow] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLocale();
 
   // Start the animations when the banner scrolls into view
   useEffect(() => {
@@ -193,7 +194,7 @@ export default function VolunteerDonation() {
           >
             <button
               onClick={() => setVideoOpen(false)}
-              aria-label="Close video"
+              aria-label={t("Close video")}
               className="absolute -top-12 right-0 rounded-full bg-white p-2 text-black"
             >
               <X size={22} />
