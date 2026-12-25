@@ -6,7 +6,7 @@ import { HandHeart, HeartHandshake, Phone, CheckCircle2 } from "lucide-react";
 const features = [
   "600 Gram Panchayats are covered across Baghpat and Bijnor.",
   "Jal Jeevan Mission work supports village water planning and testing.",
-  "Nineteen projects connect education, skills, health and community rights.",
+  "19 projects connect education, skills, health and community rights.",
 ];
 
 const cards = [
@@ -65,10 +65,12 @@ const styles = `
   .anim .pop img { scale: 1.25; transition: scale 1.8s ease-out; }
   .anim .pop.in img { scale: 1; }
 }
+
 @keyframes word-reveal {
-  from { opacity: 0; transform: translateY(.8em); filter: blur(5px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  from { opacity: 0; transform: translateY(.8em); }
+  to { opacity: 1; transform: translateY(0); }
 }
+
 @keyframes float { 50% { translate: 0 -12px; } }
 `;
 
@@ -186,10 +188,6 @@ export default function DonateBanner() {
             </a>
           </div>
         </div>
-      </div>
-
-      <div aria-hidden="true" className="absolute bottom-24 right-16 hidden rotate-[-20deg] text-6xl text-gray-100 lg:block">
-        ♡
       </div>
     </section>
   );

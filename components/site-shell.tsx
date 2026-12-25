@@ -8,16 +8,22 @@ import { brand, navGroups, programs } from "@/content/site-data";
 
 function Brand() {
   return (
-    <Link href="/" className="brand" aria-label={`${brand.name} home`}>
+    <Link
+      href="/"
+      aria-label={`${brand.name} home`}
+      className="flex min-w-0 items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#12372e]"
+    >
       <Image
-        className="brand-logo"
         src="/images/brand/rme-primary-logo.png"
         alt=""
-        width={58}
-        height={58}
+        width={96}
+        height={96}
         priority
+        className="h-11 w-11 shrink-0 object-contain"
       />
-      <span>{brand.name}</span>
+      <span className="line-clamp-2 max-w-[190px] font-title text-[14px] font-extrabold leading-[1.25] text-[#12372e] sm:max-w-[230px] sm:text-[20px]">
+        {brand.name}
+      </span>
     </Link>
   );
 }
@@ -47,7 +53,7 @@ export function SiteHeader() {
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
-          <Link className="nav-home" href="/" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>Home</Link>
+          {/* <Link className="nav-home" href="/" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>Home</Link> */}
           <Link href="/about" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>About Us</Link>
           {navGroups.filter((group) => group.label === "Programs").map(renderNavGroup)}
           <Link href="/gallery" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>Gallery</Link>
