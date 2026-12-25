@@ -20,6 +20,7 @@ import DonateSupport from "./DonateSupport";
 import LatestNews from "./LatestNews";
 import Sponsors from "./Sponsors";
 import AreaOfOperation from "./AreaOfOperation";
+import HomeGallerySection from "./HomeGallerySection";
 import { ContactPageSection } from "./contact";
 import AboutPage from "./About";
 
@@ -37,6 +38,7 @@ function HomePage() {
       <DonateSupport />
       {/* <LatestNews /> */}
       <AreaOfOperation />
+      <HomeGallerySection />
       <Sponsors />
 
     </>
