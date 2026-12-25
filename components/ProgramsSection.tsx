@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Pause, Play } from "lucide-react";
 import { programs } from "@/content/site-data";
 
-const AUTOPLAY_MS = 5000;
+const AUTOPLAY_MS = 2000;
 
 // Fixed jagged outline (no Math.random, so server and browser match)
 const STEPS = 90;

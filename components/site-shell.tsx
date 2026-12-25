@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, MapPin, Menu, Phone, X, Send } from "lucide-react";
-import { brand, navGroups } from "@/content/site-data";
+import { brand, navGroups, programs } from "@/content/site-data";
 
 function Brand() {
   return (
@@ -41,15 +41,6 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      {/* <div className="topline">
-        <div className="container topline-inner">
-          <span><MapPin size={14} /> {brand.tagline}</span>
-          <div className="topline-links">
-            <a href={`mailto:${brand.email}`}><Mail size={14} /> {brand.email}</a>
-            <a href={`tel:${brand.phone}`}><Phone size={14} /> {brand.phoneDisplay}</a>
-          </div>
-        </div>
-      </div> */}
       <div className="container nav-wrap">
         <Brand />
         <button className="icon-button mobile-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>
@@ -77,20 +68,18 @@ type FooterLink = [label: string, href: string];
 type SocialLink = [name: string, letter: string, href: string];
 
 const quickLinks: FooterLink[] = [
+  ["Home", "/"],
   ["About Us", "/about"],
-  ["Our News", "/news"],
-  ["Our Campaign", "/campaigns"],
-  ["FAQ", "/faq"],
-  ["Get A Quote", "/quote"],
+  ["Gallery", "/gallery"],
+  ["Events", "/events"],
+  ["Volunteer with us", "/become-volunteer"],
+  ["Work with us", "/work-with-us"],
+  ["Contact", "/contact"],
 ];
 
-const services: FooterLink[] = [
-  ["Our Causes", "/causes"],
-  ["Education Support", "/education"],
-  ["Our Campaign", "/campaigns"],
-  ["Food Support", "/food"],
-  ["Health Support", "/health"],
-];
+const programLinks: FooterLink[] = programs.map(
+  ({ title, href }): FooterLink => [title, href]
+);
 
 const socials: SocialLink[] = [
   ["Facebook", "f", "#"],
@@ -216,8 +205,8 @@ export function SiteFooter() {
           {/* QUICK LINKS */}
           <LinkColumn title="Quick Links" links={quickLinks} />
 
-          {/* SERVICES */}
-          <LinkColumn title="Our Services" links={services} />
+          {/* PROGRAMS */}
+          <LinkColumn title="Our Programs" links={programLinks} />
 
           {/* CONTACT DETAILS */}
           <div>
