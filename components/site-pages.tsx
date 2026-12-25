@@ -30,12 +30,12 @@ function HomePage() {
       <HomeHero />
       {/* <CharitySection /> */}
       <DonationBanner />
-      <ProgramsSection />
+      <DonateSupport />
       <VolunteerDonation />
+      <ProgramsSection />
       {/* <DonationHero /> */}
       {/* <TestimonialsSection /> */}
       {/* <ProgramImageSlider /> */}
-      <DonateSupport />
       {/* <LatestNews /> */}
       <AreaOfOperation />
       <HomeGallerySection />
