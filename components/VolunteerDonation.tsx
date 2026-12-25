@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HandHeart, X } from "lucide-react";
+import { useLocale } from "@/components/locale-provider";
 
 // Torn edges: [x%, y%] points, top to bottom
 type Point = [number, number];
@@ -58,19 +59,21 @@ function Content({
   label: string;
   buttonClass: string;
 }) {
+  const { t } = useLocale();
+
   return (
     <div className="relative z-10 flex flex-col items-center text-center text-white">
       <div className="vd-item mb-7" style={delay(0.5)}>
         <HandHeart size={70} strokeWidth={1.8} className="vd-float" />
       </div>
       <p className="vd-item mb-2 text-[13px] font-medium" style={delay(0.65)}>
-        We Give Child A Gift Of A Education
+        {t("We Give Child A Gift Of A Education")}
       </p>
       <h2
         className="vd-item mb-8 text-[30px] font-extrabold leading-tight lg:text-[36px]"
         style={delay(0.8)}
       >
-        {title}
+        {t(title)}
       </h2>
       {/* wrapper animates, so the link's hover movement still works */}
       <div className="vd-item" style={delay(0.95)}>
@@ -78,7 +81,7 @@ function Content({
           href={href}
           className={`flex h-[58px] min-w-[158px] items-center justify-center rounded-full px-9 text-[15px] font-extrabold transition duration-300 hover:shadow-lg active:scale-95 motion-safe:hover:-translate-y-1 ${buttonClass}`}
         >
-          {label}
+          {t(label)}
         </a>
       </div>
     </div>

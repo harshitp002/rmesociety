@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Caveat, DM_Sans, Nunito, Rubik } from "next/font/google";
+import { Caveat, DM_Sans, Noto_Sans_Devanagari, Nunito, Rubik } from "next/font/google";
 import "./globals.css";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
+import { LocaleProvider } from "@/components/locale-provider";
 import { ShopCartProvider } from "@/components/shop-cart";
 import { brand, siteOrigin } from "@/content/site-data";
 
@@ -29,6 +30,12 @@ const rubik = Rubik({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const hindi = Noto_Sans_Devanagari({
+  subsets: ["devanagari", "latin"],
+  variable: "--font-hindi",
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: {
@@ -47,10 +54,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body id="top" className={`${caveat.variable} ${dmSans.variable} ${nunito.variable} ${rubik.variable}`}>
-        <SiteHeader />
-        <ShopCartProvider><main>{children}</main></ShopCartProvider>
-        <SiteFooter />
+      <body id="top" className={`${caveat.variable} ${dmSans.variable} ${nunito.variable} ${rubik.variable} ${hindi.variable}`}>
+        <LocaleProvider>
+          <SiteHeader />
+          <ShopCartProvider><main>{children}</main></ShopCartProvider>
+          <SiteFooter />
+        </LocaleProvider>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/components/locale-provider";
 
 const sponsors = [
   { src: "/images/sponsors/sponsors1.jpg", name: "Department of Art and Culture, Government of Delhi" },
@@ -31,6 +32,7 @@ const css = `
 export default function Sponsors() {
   const root = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState(false);
+  const { t } = useLocale();
 
   useEffect(() => {
     if (!root.current) return;
@@ -45,14 +47,14 @@ export default function Sponsors() {
   }, []);
 
   return (
-    <section ref={root} aria-label="Our sponsors" className={`w-full overflow-hidden bg-white py-16 text-[#12372e] md:py-24 ${seen ? "sp-seen" : ""}`}>
+    <section ref={root} aria-label={t("Our sponsors")} className={`w-full overflow-hidden bg-white py-16 text-[#12372e] md:py-24 ${seen ? "sp-seen" : ""}`}>
       <style>{css}</style>
       <header className="sp-up mx-auto max-w-3xl px-5 text-center">
         <h2 className="font-title text-[34px] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-[46px]">
-          Our sponsors
+          {t("Our sponsors")}
         </h2>
         <p className="mt-4 text-[17px] leading-8 text-[#4d5f57]">
-          With thanks to the organisations that support our work with communities.
+          {t("With thanks to the organisations that support our work with communities.")}
         </p>
       </header>
 
@@ -66,7 +68,7 @@ export default function Sponsors() {
                     <img src={sponsor.src} alt="" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110" />
                   </div>
                   <figcaption className="flex min-h-[72px] items-center justify-center px-2 pt-3 text-center text-[14px] font-extrabold leading-5">
-                    {sponsor.name}
+                    {t(sponsor.name)}
                   </figcaption>
                 </figure>
               </li>

@@ -18,12 +18,7 @@ const stats = [
   { value: "₹5.04 cr", label: "reported turnover, FY 2025-26" },
 ];
 
-// One dot per Gram Panchayat in the water mission
-const districts = [
-  { name: "Baghpat", count: 80, dot: "bg-[#ffc107]" },
-  { name: "Bijnor", count: 520, dot: "bg-[#7fd0c4]" },
-];
-const totalPanchayats = districts.reduce((sum, d) => sum + d.count, 0);
+const totalPanchayats = 600;
 
 const milestones = [
   { year: "1998", text: "RME begins by supporting children’s education in Delhi." },
@@ -128,6 +123,7 @@ export default function AboutPage() {
         />
         <div className="container relative grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div>
+
             <h1 className="mt-7 font-title text-[42px] font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-[64px] xl:text-[72px]">
               From one Delhi settlement to{" "}
               <span className="relative whitespace-nowrap text-[#ffc107]">600 village councils.</span>
@@ -149,34 +145,24 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <figure className="rounded-[28px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-8">
-            <div className="mb-6 flex items-end justify-between gap-4">
+          <figure className="relative min-h-[300px] overflow-hidden rounded-[28px] border border-white/10 sm:min-h-[400px]">
+            <Image
+              src="/images/programs/jal-jeevan-program.png"
+              alt="Schoolchildren hold a Jal Jeevan Mission campaign banner in Baghpat, Uttar Pradesh."
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-top"
+            />
+            {/* <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#12372e]/90 via-[#12372e]/10 to-transparent" /> */}
+            {/* <figcaption className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
               <p className="font-title text-[44px] font-extrabold leading-none tracking-[-0.03em] text-white">
                 {totalPanchayats}
               </p>
-              <p className="max-w-[180px] text-right text-[13px] leading-5 text-white/70">
+              <p className="mb-0 mt-2 text-[14px] leading-6 text-white/85">
                 Gram Panchayats in our Jal Jeevan Mission work
               </p>
-            </div>
-            <div aria-hidden="true" className="grid grid-cols-[repeat(25,minmax(0,1fr))] gap-[3px] sm:gap-[5px]">
-              {districts.flatMap(({ name, count, dot }) =>
-                Array.from({ length: count }, (_, i) => (
-                  <span key={`${name}-${i}`} className={`aspect-square rounded-full ${dot}`} />
-                ))
-              )}
-            </div>
-            <figcaption className="mt-6 border-t border-white/10 pt-5 text-[14px] leading-6 text-white/80">
-              <p className="sr-only">Each dot is one Gram Panchayat in our Jal Jeevan Mission work.</p>
-              <ul className="flex flex-wrap gap-x-8 gap-y-2">
-                {districts.map(({ name, count, dot }) => (
-                  <li key={name} className="flex items-center gap-2 font-bold text-white">
-                    <span aria-hidden="true" className={`h-3 w-3 rounded-full ${dot}`} />
-                    {name}
-                    <span className="font-semibold text-white/60">{count}</span>
-                  </li>
-                ))}
-              </ul>
-            </figcaption>
+            </figcaption> */}
           </figure>
         </div>
       </section>

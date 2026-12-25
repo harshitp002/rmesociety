@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, MapPin, Menu, Phone, X, Send } from "lucide-react";
 import { brand, navGroups, programs } from "@/content/site-data";
+import { useLocale } from "@/components/locale-provider";
 
 function Brand() {
   return (
@@ -31,15 +32,16 @@ function Brand() {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+  const { locale, setLocale, t } = useLocale();
 
   const renderNavGroup = (group: (typeof navGroups)[number]) => (
     <div className={`nav-group ${expandedGroup === group.label ? "is-expanded" : ""}`} key={group.label}>
       <button className="nav-trigger" aria-expanded={expandedGroup === group.label} onClick={() => setExpandedGroup(expandedGroup === group.label ? null : group.label)}>
-        {group.label}<ChevronDown size={14} />
+        {t(group.label)}<ChevronDown size={14} />
       </button>
       <div className="nav-menu">
         {group.links.map((item) => (
-          <Link key={`${item.label}-${item.href}`} href={item.href} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{item.label}</Link>
+          <Link key={`${item.label}-${item.href}`} href={item.href} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t(item.label)}</Link>
         ))}
       </div>
     </div>
@@ -49,19 +51,27 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container nav-wrap">
         <Brand />
-        <button className="icon-button mobile-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>
+        <button className="icon-button mobile-toggle" aria-label={t(menuOpen ? "Close menu" : "Open menu")} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
           {/* <Link className="nav-home" href="/" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>Home</Link> */}
-          <Link href="/about" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>About Us</Link>
+          <Link href="/about" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("About Us")}</Link>
           {navGroups.filter((group) => group.label === "Programs").map(renderNavGroup)}
-          <Link href="/gallery" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>Gallery</Link>
-          <Link href="/events" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>Events</Link>
+          <Link href="/gallery" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Gallery")}</Link>
+          <Link href="/events" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Events")}</Link>
           {navGroups.filter((group) => group.label === "Contact Us").map(renderNavGroup)}
+          <button
+            type="button"
+            onClick={() => setLocale(locale === "en" ? "hi" : "en")}
+            aria-label={t(locale === "en" ? "Switch to Hindi" : "Switch to English")}
+            className="nav-trigger !w-auto !justify-center !px-3 !py-2"
+          >
+            {locale === "en" ? "हिन्दी" : "English"}
+          </button>
         </nav>
         <div className="nav-actions">
-          <Link href="/donate-us" className="button button-small button-gold">Donate Now <ArrowRight size={16} /></Link>
+          <Link href="/donate-us" className="button button-small button-gold">{t("Donate Now")} <ArrowRight size={16} /></Link>
         </div>
       </div>
     </header>
@@ -108,15 +118,17 @@ function Heading({ children }: { children: ReactNode }) {
 }
 
 function LinkColumn({ title, links }: { title: string; links: FooterLink[] }) {
+  const { t } = useLocale();
+
   return (
     <div>
-      <Heading>{title}</Heading>
+      <Heading>{t(title)}</Heading>
       <ul className="space-y-4">
         {links.map(([label, href]) => (
           <li key={label}>
             <Link href={href} className="flex items-center gap-2 text-[14px] transition hover:text-[#ffc107]">
               <ArrowUpRight size={15} />
-              {label}
+              {t(label)}
             </Link>
           </li>
         ))}
@@ -129,6 +141,7 @@ function LinkColumn({ title, links }: { title: string; links: FooterLink[] }) {
 export function SiteFooter() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const { t } = useLocale();
 
   const subscribe = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -143,10 +156,10 @@ export function SiteFooter() {
         <div className="flex flex-col gap-8 border-b border-white/10 py-16 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-[30px] font-extrabold text-white md:text-[36px]">
-              Subscribe To Our Newsletter
+              {t("Subscribe To Our Newsletter")}
             </h2>
             <p className="mt-2 text-[15px]">
-              Stay Connected With RME Society And Our Initiatives
+              {t("Stay Connected With RME Society And Our Initiatives")}
             </p>
           </div>
 
@@ -157,14 +170,14 @@ export function SiteFooter() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter Email"
-                aria-label="Email address"
+                placeholder={t("Enter Email")}
+                aria-label={t("Email address")}
                 className="h-12 min-w-0 flex-1 rounded-full bg-white px-5 text-[14px] text-[#122f2a] outline-none focus:ring-2 focus:ring-[#ffc107]"
               />
 
               <button
                 type="submit"
-                aria-label="Subscribe"
+                aria-label={t("Subscribe")}
                 className="flex h-12 w-20 shrink-0 items-center justify-center rounded-full bg-[#ffc107] text-[#122f2a] transition hover:bg-[#e5ac00]"
               >
                 <Send size={17} fill="currentColor" />
@@ -173,7 +186,7 @@ export function SiteFooter() {
 
             {message && (
               <p role="status" className="mt-2 text-[13px]">
-                {message}
+                {t(message)}
               </p>
             )}
           </div>
@@ -189,9 +202,7 @@ export function SiteFooter() {
             </p>
 
             <p className="mt-6 max-w-[310px] text-[14px] leading-[26px]">
-              {brand.fullName} (RME) was registered in New Delhi in 1998.
-              Its programmes support education, village water, health,
-              skills and community rights.
+              {t(`${brand.fullName} (RME) was registered in New Delhi in 1998. Its programmes support education, village water, health, skills and community rights.`)}
             </p>
 
             <div className="mt-8 flex gap-3">
@@ -216,7 +227,7 @@ export function SiteFooter() {
 
           {/* CONTACT DETAILS */}
           <div>
-            <Heading>Get In Touch</Heading>
+            <Heading>{t("Get In Touch")}</Heading>
 
             <ul className="space-y-5 text-[14px]">
 
@@ -268,15 +279,15 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-[1140px] flex-col items-center justify-between gap-4 px-5 py-6 text-[13.5px] font-bold text-white md:flex-row">
 
           <p>
-            Copyright © {new Date().getFullYear()}{" "}
+            {t("Copyright ©")} {new Date().getFullYear()}{" "}
             <span className="text-[#ffc107]">RME Society</span>.
-            All Rights Reserved.
+            {t("All Rights Reserved.")}
           </p>
 
           <div className="flex flex-wrap justify-center gap-6">
-            <Link href="/terms">Terms &amp; Conditions</Link>
-            <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/cookies">Cookie Settings</Link>
+            <Link href="/terms">{t("Terms & Conditions")}</Link>
+            <Link href="/privacy">{t("Privacy Policy")}</Link>
+            <Link href="/cookies">{t("Cookie Settings")}</Link>
           </div>
 
         </div>

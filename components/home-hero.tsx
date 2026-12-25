@@ -101,6 +101,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/components/locale-provider";
 
 const slides = [
   {
@@ -137,6 +138,7 @@ export function HomeHero() {
   const [active, setActive] = useState(0);
   const [top, setTop] = useState(0);
   const track = useRef<HTMLElement>(null);
+  const { t } = useLocale();
 
   // The page scroll decides which slide is shown
   useEffect(() => {
@@ -168,7 +170,7 @@ export function HomeHero() {
 
   return (
     // Extra height gives the scroll distance: one step per slide
-    <section ref={track} aria-label="Highlights" style={{ height: `${slides.length * 100}svh` }}>
+    <section ref={track} aria-label={t("Highlights")} style={{ height: `${slides.length * 100}svh` }}>
       <div
         className="sticky isolate flex min-h-[600px] items-end overflow-hidden"
         style={{ top, height: `calc(100svh - ${top}px)` }}
@@ -177,7 +179,7 @@ export function HomeHero() {
           <Image
             key={slide.image}
             src={slide.image}
-            alt={index === active ? slide.imageAlt : ""}
+            alt={index === active ? t(slide.imageAlt) : ""}
             fill
             priority={index === 0}
             quality={90}
@@ -192,20 +194,20 @@ export function HomeHero() {
         <div className="container pb-12 pt-40 text-white">
           <div key={active} className="max-w-[820px] animate-[hero-in_.65s_ease_both]">
             <p className="mb-4 text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#ffc107]">
-              {slides[active].eyebrow}
+              {t(slides[active].eyebrow)}
             </p>
             <h1 className="text-balance font-title text-[clamp(36px,5.6vw,68px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
-              {slides[active].title}
+              {t(slides[active].title)}
             </h1>
             <p className="mb-0 mt-5 max-w-[580px] text-[17px] leading-8 text-white/90">
-              {slides[active].description}
+              {t(slides[active].description)}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/donate-us" className="button button-gold rounded-full">
-                Donate Now
+                {t("Donate Now")}
               </Link>
               <Link href="/about" className="button rounded-full border-white/60 text-white hover:bg-white hover:text-[#12372e]">
-                Get to know us
+                {t("Get to know us")}
               </Link>
             </div>
           </div>

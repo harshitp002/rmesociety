@@ -505,7 +505,6 @@ function GalleryPage() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-32 -z-10 h-[520px] w-[520px] rounded-full border border-[#d6bd69]/35" />
       <div className="container grid items-center gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
         <Reveal className="relative z-10">
-          <span className="eyebrow">RME Society <span className="h-px w-8 bg-[#d6aa25]" /> Gallery</span>
           <h1 className="mt-5 max-w-[560px] text-[42px] font-extrabold leading-[1.05] tracking-[-0.05em] text-[#12372e] sm:text-[56px] lg:text-[62px]">
             A community,
             <span className="mt-2 block text-[#d9a600]">seen in moments.</span>

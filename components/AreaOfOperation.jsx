@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { states, places } from "./india-data";
+import { useLocale } from "@/components/locale-provider";
 
 const locations = [
   ["Badarpur", "Badarpur, Delhi", "Primary classes, library, computer and vocational training"],
@@ -36,6 +37,7 @@ export default function AreaOfOperation() {
   const [box, setBox] = useState(FULL);
   const boxRef = useRef(FULL);
   const root = useRef(null);
+  const { t } = useLocale();
   const seen = progress > 0;
 
   useEffect(() => {
@@ -94,9 +96,9 @@ export default function AreaOfOperation() {
         <div className="relative flex flex-col rounded-[32px] bg-[#eef6f4] p-4 sm:p-8">
           <button type="button" onClick={() => setZoom(!zoom)}
             className="absolute right-4 top-4 z-10 rounded-full bg-[#12372e] px-4 py-2 text-[13px] font-bold text-white hover:bg-[#12635b]">
-            {zoom ? "Show all of India" : "Zoom in"}
+            {t(zoom ? "Show all of India" : "Zoom in")}
           </button>
-            <svg viewBox={box.join(" ")} className="mt-10 h-auto w-full lg:h-0 lg:flex-1" role="group" aria-label="Map of India showing RME programme locations">
+            <svg viewBox={box.join(" ")} className="mt-10 h-auto w-full lg:h-0 lg:flex-1" role="group" aria-label={t("Map of India showing RME programme locations")}>
               {states.map((st) => (
                 <path key={st.name} d={st.d} fill={fillFor[st.name] || "#c5ddd7"} stroke="#ffffff" strokeWidth={0.8 * s}>
                   <title>{st.name}</title>
@@ -126,7 +128,7 @@ export default function AreaOfOperation() {
           <p className="mb-0 mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] font-semibold">
             {Object.entries(fillFor).map(([label, color]) => (
               <span key={label} className="flex items-center gap-2">
-                <span aria-hidden="true" className="h-3 w-3 rounded-sm" style={{ background: color }} />{label}
+              <span aria-hidden="true" className="h-3 w-3 rounded-sm" style={{ background: color }} />{t(label)}
               </span>
             ))}
           </p>
@@ -134,16 +136,16 @@ export default function AreaOfOperation() {
 
         <div className="flex flex-col">
           <h2 className="font-title text-[32px] font-extrabold leading-[1.12] tracking-[-0.03em] sm:text-[42px]">
-            Driving change in Delhi and Uttar Pradesh
+            {t("Driving change in Delhi and Uttar Pradesh")}
           </h2>
           <p className="mt-3 text-[16px] leading-7 text-[#4d5f57]">
-            Water, education, skills and health programmes, worked out with local communities.
+            {t("Water, education, skills and health programmes, worked out with local communities.")}
           </p>
 
           <dl className="mt-6 grid grid-cols-3 divide-x divide-[#12372e]/15 border-y border-[#12372e]/15 py-4">
             {stats.map(([value, label]) => (
               <div key={label} className="flex flex-col px-3 first:pl-0 sm:px-5">
-                <dt className="order-2 mt-1 text-[12px] font-semibold leading-5 text-[#4d5f57]">{label}</dt>
+                <dt className="order-2 mt-1 text-[12px] font-semibold leading-5 text-[#4d5f57]">{t(label)}</dt>
                 <dd className="mb-0 font-title text-[36px] font-extrabold leading-none tabular-nums text-[#12635b]">
                   {Math.round(value * progress)}
                 </dd>
@@ -155,7 +157,7 @@ export default function AreaOfOperation() {
             <div key={group} className="mt-6">
               <h3 className="mb-2 flex items-center gap-2 text-[16px] font-extrabold">
                 <span aria-hidden="true" className="h-3 w-3 rounded-full" style={{ background: fillFor[group] }} />
-                {group}
+                {t(group)}
               </h3>
               <ul>
                 {locations.slice(from, to).map(([k, label, text], n) => {
@@ -165,7 +167,7 @@ export default function AreaOfOperation() {
                       <button type="button" onClick={() => select(i)} aria-pressed={i === active} {...hoverProps(i)}
                         className={`grid w-full gap-x-4 rounded-[10px] px-3 py-2.5 text-left transition-colors sm:grid-cols-[130px_1fr] sm:items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#12635b] ${on ? "bg-[#12372e] text-white" : "hover:bg-[#eef6f4]"}`}>
                         <span className="text-[15px] font-extrabold">{label.replace(", Delhi", "")}</span>
-                        <span className={`text-[13px] leading-5 ${on ? "text-white/85" : "text-[#4d5f57]"}`}>{text}</span>
+                        <span className={`text-[13px] leading-5 ${on ? "text-white/85" : "text-[#4d5f57]"}`}>{t(text)}</span>
                       </button>
                     </li>
                   );
@@ -175,8 +177,7 @@ export default function AreaOfOperation() {
           ))}
 
           <p className="mb-0 mt-auto pt-5 text-[13px] leading-6 text-[#4d5f57]">
-            Nai Roshni camps also ran in East and South-East Delhi, and minority awareness events in Delhi.
-            RME is registered to operate across India.
+            {t("Nai Roshni camps also ran in East and South-East Delhi, and minority awareness events in Delhi. RME is registered to operate across India.")}
           </p>
         </div>
       </div>

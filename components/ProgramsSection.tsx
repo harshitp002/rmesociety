@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Pause, Play } from "lucide-react";
 import { programs } from "@/content/site-data";
+import { useLocale } from "@/components/locale-provider";
 
 const AUTOPLAY_MS = 2000;
 
@@ -26,6 +27,7 @@ export default function ProgramsSection() {
   const [stopped, setStopped] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const { t } = useLocale();
   const count = programs.length;
   const paused = stopped || hovered || focused;
 
@@ -49,17 +51,16 @@ export default function ProgramsSection() {
     <section
       id="programs"
       aria-roledescription="carousel"
-      aria-label="Our programs"
+      aria-label={t("Our programs")}
       className="bg-[#073b30] px-3 py-12 sm:px-6 sm:py-20"
     >
       <div className="mx-auto mb-10 max-w-3xl text-center">
         <h2 className="font-title text-3xl font-bold text-white sm:text-5xl">
-          Our programs
+          {t("Our programs")}
         </h2>
         <span aria-hidden="true" className="mx-auto mt-4 block h-1 w-20 rounded-full bg-[#ffbd08]" />
         <p className="mt-4 text-base leading-7 text-white/85 sm:text-lg">
-          Explore our programs and the work behind each one. Choose a name
-          below to read more about it.
+          {t("Explore our programs and the work behind each one. Choose a name below to read more about it.")}
         </p>
       </div>
 
@@ -91,7 +92,7 @@ export default function ProgramsSection() {
                       : "text-[#073b30] hover:bg-white"
                   }`}
                 >
-                  {program.title}
+                  {t(program.title)}
                 </button>
               ))}
             </div>
@@ -108,26 +109,26 @@ export default function ProgramsSection() {
                   }`}
                 >
                   <p className="inline-block rounded-full bg-[#ffbd08]/25 px-3 py-1 text-sm font-semibold text-[#073b30]">
-                    {program.category}
+                    {t(program.category)}
                   </p>
                   <h3 className="mt-4 font-title text-3xl font-bold leading-tight text-[#073b30] sm:text-4xl">
-                    {program.title}
+                    {t(program.title)}
                   </h3>
                   <p className="mt-4 max-w-xl text-base leading-7 text-[#4b625b]">
-                    {program.description}
+                    {t(program.description)}
                   </p>
                 </div>
               ))}
             </div>
 
             <div className="flex items-center gap-3">
-              <button type="button" onClick={() => go(-1)} aria-label="Previous program" className={`${button} border border-[#073b30] text-[#073b30] hover:bg-[#073b30] hover:text-white`}>
+              <button type="button" onClick={() => go(-1)} aria-label={t("Previous program")} className={`${button} border border-[#073b30] text-[#073b30] hover:bg-[#073b30] hover:text-white`}>
                 <ArrowUp size={20} />
               </button>
-              <button type="button" onClick={() => go(1)} aria-label="Next program" className={`${button} bg-[#ffbd08] text-[#073b30] hover:bg-[#e5a900]`}>
+              <button type="button" onClick={() => go(1)} aria-label={t("Next program")} className={`${button} bg-[#ffbd08] text-[#073b30] hover:bg-[#e5a900]`}>
                 <ArrowDown size={20} />
               </button>
-              <button type="button" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Play slideshow" : "Pause slideshow"} className={`${button} text-[#073b30] hover:bg-[#073b30]/10 motion-reduce:hidden`}>
+              <button type="button" onClick={() => setStopped((s) => !s)} aria-label={t(stopped ? "Play slideshow" : "Pause slideshow")} className={`${button} text-[#073b30] hover:bg-[#073b30]/10 motion-reduce:hidden`}>
                 {stopped ? <Play size={18} /> : <Pause size={18} />}
               </button>
               <span aria-hidden="true" className="ml-3 h-1 flex-1 overflow-hidden rounded-full bg-[#073b30]/10">
@@ -152,7 +153,7 @@ export default function ProgramsSection() {
               >
                 <Image
                   src={program.image}
-                  alt={program.title}
+                  alt={t(program.title)}
                   fill
                   priority={i === 0}
                   sizes="(min-width: 1024px) 50vw, 100vw"

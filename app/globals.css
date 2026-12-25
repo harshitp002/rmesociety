@@ -25,6 +25,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html:lang(hi) body, html:lang(hi) body * { font-family: var(--font-hindi), var(--font-nunito), ui-sans-serif, system-ui, sans-serif; }
 body { margin: 0; color: var(--ink); background: #fff; font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 body, button, input, textarea, select { font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif; }
 body { font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif; }

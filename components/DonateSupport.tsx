@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Fraunces, Nunito } from "next/font/google";
+import { useLocale } from "@/components/locale-provider";
 import {
   Award, Eye, GraduationCap, HandHeart, Landmark, Map, MapPin, MessageCircle,
   School, Sprout, Target, Users,
@@ -104,6 +105,8 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
 }
 
 export default function DonateSupport() {
+  const { t } = useLocale();
+
   return (
     <section className={`${body.className} bg-[#0f3b32] px-5 py-16 text-[#f6f9f7] md:py-28 [overflow-x:clip]`}>
       <style>{css}</style>
@@ -111,11 +114,11 @@ export default function DonateSupport() {
         <div>
           <Reveal>
             <h2 className={`${display.className} text-[38px] leading-[1.1] tracking-[-0.02em] text-white md:text-[54px]`}>
-              <Words text="Your support helps communities shape their future" step={90} />
+              <Words text={t("Your support helps communities shape their future")} step={90} />
             </h2>
             <p className="mt-5 text-[16px] leading-8 text-[#c3d6d0]">
               <Words
-                text="RME works with communities through education, village water, vocational skills, health awareness and leadership programmes. The 2026 organisational profile records work across Delhi and Uttar Pradesh."
+                text={t("RME works with communities through education, village water, vocational skills, health awareness and leadership programmes. The 2026 organisational profile records work across Delhi and Uttar Pradesh.")}
                 delay={400}
                 step={20}
               />
@@ -129,13 +132,13 @@ export default function DonateSupport() {
                   <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#ffc107] text-[#0f3b32]">
                     <Icon size={22} />
                   </span>
-                  <Words text={name} delay={150} step={100} />
+                  <Words text={t(name)} delay={150} step={100} />
                 </h3>
                 <ul className="mt-5 space-y-3">
                   {items.map(({ text, ItemIcon }, i) => (
                     <li key={text} className="flex gap-3 text-[15px] font-semibold leading-7" style={{ transitionDelay: `${250 + i * 180}ms` }}>
                       <ItemIcon aria-hidden="true" size={20} className="mt-1 shrink-0 text-[#ffc107]" />
-                      <span><Words text={text} delay={350 + i * 180} step={30} /></span>
+                      <span><Words text={t(text)} delay={350 + i * 180} step={30} /></span>
                     </li>
                   ))}
                 </ul>
@@ -145,10 +148,10 @@ export default function DonateSupport() {
 
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/contact" className="rounded-full bg-[#ffc107] px-8 py-4 text-[15px] font-extrabold text-[#0f3b32] transition-transform hover:-translate-y-1">
-              Support our work
+              {t("Support our work")}
             </Link>
             <Link href="/become-volunteer" className="rounded-full border-2 border-white/40 px-8 py-3.5 text-[15px] font-extrabold text-white transition-colors hover:border-white">
-              Volunteer with us
+              {t("Volunteer with us")}
             </Link>
           </div>
         </div>
