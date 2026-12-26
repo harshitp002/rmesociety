@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import { HandHeart, HeartHandshake, Phone, CheckCircle2 } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 
-const features = [
-  "600 Gram Panchayats are covered across Baghpat and Bijnor.",
-  "Jal Jeevan Mission work supports village water planning and testing.",
-  "19 projects connect education, skills, health and community rights.",
-];
+// const features = [
+//   "600 Gram Panchayats are covered across Baghpat and Bijnor.",
+//   "Jal Jeevan Mission work supports village water planning and testing.",
+//   "19 projects connect education, skills, health and community rights.",
+// ];
 
 const cards = [
   {
@@ -121,9 +121,9 @@ export default function DonateBanner() {
           </div>
 
           <div data-reveal className="absolute -left-1 top-[210px] z-30 flex h-[430px] w-[85px] items-center justify-center rounded-2xl border-b-4 border-[#f8bc08] bg-[#087a65] shadow-lg">
-            <p className="rotate-[-90deg] whitespace-nowrap text-[19px] font-bold text-white">
-              <Words text={t("We give donations to")} delay={400} step={120} />
-              <Words text={t("poor people")} delay={880} step={120} className="text-[#ffbf08]" />
+            <p className="rotate-[-90deg] whitespace-nowrap text-[18px] font-bold text-white">
+              <Words text={t("Empowering Communities,")} delay={400} step={120} />
+              <Words text={t("Changing Lives")} delay={880} step={120} className="text-[#ffbf08]" />
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export default function DonateBanner() {
             <Words text={t("Better")} delay={600} />
           </h2>
 
-          <p data-reveal className="mt-5 max-w-[560px] text-[15px] leading-[27px] text-[#858585]">
+          <p data-reveal className="mt-5 max-w-[560px] text-[15px] leading-[24px] text-[#858585]">
             <Words step={25} text={t("Volunteering Offers Opportunities To Develop New Skills And Gain Valuable Experience. This Can Include Leadership, Communication, Project Management, And Teamwork Skills.")} />
           </p>
 
@@ -158,7 +158,7 @@ export default function DonateBanner() {
                   <h3 className="text-[18px] font-bold text-[#173b32]">
                     <Words text={t(title)} delay={i * 200} />
                   </h3>
-                  <p className="mt-2 text-[14px] leading-6 text-[#858585]">
+                  <p className="mt-2 text-[14px] leading-[20px] text-[#858585]">
                     <Words text={t(copy)} delay={200 + i * 200} step={35} />
                   </p>
                 </div>
@@ -166,27 +166,16 @@ export default function DonateBanner() {
             ))}
           </div>
 
-          <div className="mt-8 space-y-4">
-            {features.map((feature) => (
-              <div key={feature} data-reveal className="flex items-start gap-3">
-                <CheckCircle2 size={19} fill="#173e35" className="mt-0.5 shrink-0 text-white" />
-                <p className="text-[14px] leading-6 text-[#52615c]">
-                  <Words text={t(feature)} step={35} />
-                </p>
-              </div>
-            ))}
-          </div>
 
-          <div data-reveal className="pop mt-12 flex flex-wrap items-center gap-8">
-            <a href="/about" className="inline-flex items-center justify-center rounded-full bg-[#ffbd08] px-10 py-5 text-[14px] font-bold text-black transition hover:bg-[#087a65] hover:text-white">
+          <div data-reveal className="pop mt-10 flex flex-wrap items-center gap-8">
+            <a href="/about" className="inline-flex items-center justify-center rounded-full bg-[#ffbd08] px-8 py-4 text-[14px] font-bold text-black transition hover:bg-[#087a65] hover:text-white">
               {t("More About Us")}
             </a>
-            <a href="tel:+919899804012" className="flex items-center gap-3 text-[#173e35]">
-              <Phone size={28} strokeWidth={1.5} />
-              <span>
-                <span className="block text-[12px] text-gray-400">{t("Phone")}</span>
-                <span className="text-[15px] font-semibold">+91 98998 04012</span>
-              </span>
+            <a
+              href="tel:+919899804012"
+              className="inline-flex items-center justify-center rounded-full border-2 border-[#087a65] px-8 py-4 text-[14px] font-bold text-black transition hover:bg-[#087a65] hover:text-white"
+            >
+              {t("Call Us Now")}
             </a>
           </div>
         </div>

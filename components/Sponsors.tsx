@@ -47,7 +47,7 @@ export default function Sponsors() {
   }, []);
 
   return (
-    <section ref={root} aria-label={t("Our sponsors")} className={`w-full overflow-hidden bg-white py-16 text-[#12372e] md:py-24 ${seen ? "sp-seen" : ""}`}>
+    <section ref={root} aria-label={t("Our sponsors")} className={`w-full overflow-hidden bg-white py-14 text-[#12372e] md:py-24 ${seen ? "sp-seen" : ""}`}>
       <style>{css}</style>
       <header className="sp-up mx-auto max-w-3xl px-5 text-center">
         <h2 className="font-title text-[34px] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-[46px]">
@@ -60,17 +60,13 @@ export default function Sponsors() {
 
       <div className="sp-up mt-10" style={{ transitionDelay: "200ms" }}>
         <div className="sp-window overflow-hidden">
-          <ul className="sp-track m-0 flex w-max list-none p-0 py-4">
+          <ul className="sp-track m-0 flex w-max list-none p-0 ">
             {track.map((sponsor, i) => (
-              <li key={i} aria-hidden={i >= sponsors.length} className="w-[280px] shrink-0 px-3">
-                <figure className="group m-0 flex h-full flex-col rounded-[28px] bg-[#eef6f4] p-3 transition duration-300 hover:-translate-y-2 hover:bg-[#12372e] hover:text-white">
-                  <div className="flex h-[150px] items-center justify-center overflow-hidden rounded-[20px] bg-white p-5">
+              <li key={i} aria-hidden={i >= sponsors.length} className="w-[280px] shrink-0 px-1">
+                  <div className="flex h-[150px] items-center justify-center overflow-hidden rounded-[20px] bg-white p-2">
                     <img src={sponsor.src} alt="" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110" />
                   </div>
-                  <figcaption className="flex min-h-[72px] items-center justify-center px-2 pt-3 text-center text-[14px] font-extrabold leading-5">
-                    {t(sponsor.name)}
-                  </figcaption>
-                </figure>
+
               </li>
             ))}
           </ul>

@@ -33,9 +33,6 @@ export function CommunityPageHero({
       <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-[280px] w-[280px] rounded-full bg-white/[0.035]" />
       <div className="container relative grid min-h-[280px] items-center gap-8 pb-16 pt-12 sm:min-h-[300px] sm:pb-20 lg:grid-cols-[1fr_0.7fr] lg:pt-14">
         <div className="relative z-10 max-w-[620px]">
-          <span className="eyebrow eyebrow-light">
-            {t(eyebrow)}
-          </span>
           <h1 className="mt-3 font-title text-[46px] font-extrabold leading-none tracking-[-0.05em] text-white sm:text-[62px] lg:text-[70px]">
             {t(title)}
           </h1>

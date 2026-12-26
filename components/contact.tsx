@@ -49,31 +49,6 @@ export function ContactPageSection() {
         variant="contact"
       />
 
-      <section className="relative z-10 bg-[#fffdfa] pb-16">
-        <div className="container -mt-2">
-          <div className="grid gap-3 md:grid-cols-3">
-            {contactCards.map(({ icon: Icon, title, detail, action, href, external }) => (
-              <a
-                key={title}
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noreferrer" : undefined}
-                className="group flex min-h-[205px] flex-col rounded-[20px] border border-[#eee8de] bg-white p-6 shadow-[0_12px_30px_rgba(18,55,46,0.06)] transition duration-300 hover:-translate-y-1 hover:border-[#c5d8ce] hover:shadow-[0_18px_38px_rgba(18,55,46,0.11)] sm:p-7"
-              >
-                <span className="mb-5 grid h-11 w-11 place-items-center rounded-[14px] bg-[#eaf4ed] text-[#00715d] transition-colors group-hover:bg-[#ffc107] group-hover:text-[#12372e]">
-                  <Icon size={20} />
-                </span>
-                <span className="font-title text-[18px] font-extrabold text-[#12372e]">{t(title)}</span>
-                <span className="mb-4 mt-2 text-[12px] leading-5 text-[#6b7771]">{t(detail)}</span>
-                <span className="mt-auto inline-flex items-center gap-1 text-[12px] font-extrabold text-[#00715d]">
-                  {t(action)} <ArrowUpRight size={14} />
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="bg-[#f7f5ee] py-14 sm:py-20">
         <div className="container grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div>

@@ -18,15 +18,12 @@ function Brand() {
     >
       <Image
         src="/images/brand/rme-primary-logo.png"
-        alt=""
+        alt="RME Society logo"
         width={96}
         height={96}
         priority
-        className="h-11 w-11 shrink-0 object-contain"
+        className="h-18 w-18 shrink-0 object-contain"
       />
-      <span className="line-clamp-2 max-w-[190px] font-title text-[14px] font-extrabold leading-[1.25] text-[#12372e] sm:max-w-[230px] sm:text-[20px]">
-        {brand.name}
-      </span>
     </Link>
   );
 }
@@ -51,7 +48,7 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <div className="container nav-wrap">
+      <div className="container nav-wrap overflow-visible">
         <Brand />
         <button className="icon-button mobile-toggle" aria-label={t(menuOpen ? "Close menu" : "Open menu")} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X /> : <Menu />}
@@ -65,52 +62,51 @@ export function SiteHeader() {
           {navGroups.filter((group) => group.label === "Contact Us").map(renderNavGroup)}
         </nav>
         <div className="nav-actions flex items-center gap-3">
-            <div
-  className="relative"
-  onBlur={(e) => {
-    if (!e.currentTarget.contains(e.relatedTarget) && expandedGroup === "language") {
-      setExpandedGroup(null);
-    }
-  }}
-  onKeyDown={(e) => e.key === "Escape" && setExpandedGroup(null)}
->
-  <button
-    type="button"
-    aria-expanded={expandedGroup === "language"}
-    onClick={() => setExpandedGroup(expandedGroup === "language" ? null : "language")}
-    className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#12372e] px-3 py-2 text-[14px] font-bold text-[#12372e] transition-colors hover:border-[#00715d] hover:text-[#00715d]"
-  >
-    {locale === "en" ? "English" : "हिन्दी"}
-    <ChevronDown
-      size={14}
-      className={`transition-transform ${expandedGroup === "language" ? "rotate-180" : ""}`}
-    />
-  </button>
+          <div
+            className="relative"
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget) && expandedGroup === "language") {
+                setExpandedGroup(null);
+              }
+            }}
+            onKeyDown={(e) => e.key === "Escape" && setExpandedGroup(null)}
+          >
+            <button
+              type="button"
+              aria-expanded={expandedGroup === "language"}
+              onClick={() => setExpandedGroup(expandedGroup === "language" ? null : "language")}
+              className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#12372e] px-3 py-2 text-[14px] font-bold text-[#12372e] transition-colors hover:border-[#00715d] hover:text-[#00715d]"
+            >
+              {locale === "en" ? "English" : "हिन्दी"}
+              <ChevronDown
+                size={14}
+                className={`transition-transform ${expandedGroup === "language" ? "rotate-180" : ""}`}
+              />
+            </button>
 
-  {expandedGroup === "language" && (
-    <div className="absolute right-0 top-full z-50 mt-3 min-w-[180px] rounded-xl border border-[#12372e]/10 bg-white py-2 shadow-[0_18px_40px_rgba(18,55,46,0.14)]">
-      {(["en", "hi"] as const).map((code) => (
-        <button
-          key={code}
-          type="button"
-          lang={code}
-          aria-current={locale === code}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => {
-            setLocale(code);
-            setMenuOpen(false);
-            setExpandedGroup(null);
-          }}
-          className={`block w-full px-5 py-2.5 text-left text-[14px] font-semibold hover:bg-[#f3f8f5] hover:text-[#00715d] ${
-            locale === code ? "text-[#00715d]" : "text-[#12372e]"
-          }`}
-        >
-          {code === "en" ? "English" : "हिन्दी"}
-        </button>
-      ))}
-    </div>
-  )}
-</div>
+            {expandedGroup === "language" && (
+              <div className="absolute right-0 top-full z-50 mt-3 min-w-[180px] rounded-xl border border-[#12372e]/10 bg-white py-2 shadow-[0_18px_40px_rgba(18,55,46,0.14)]">
+                {(["en", "hi"] as const).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    lang={code}
+                    aria-current={locale === code}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      setLocale(code);
+                      setMenuOpen(false);
+                      setExpandedGroup(null);
+                    }}
+                    className={`block w-full px-5 py-2.5 text-left text-[14px] font-semibold hover:bg-[#f3f8f5] hover:text-[#00715d] ${locale === code ? "text-[#00715d]" : "text-[#12372e]"
+                      }`}
+                  >
+                    {code === "en" ? "English" : "हिन्दी"}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           <Link href="/donate-us" className="header-donate-link button button-small button-gold whitespace-nowrap">
             {t("Donate Now")} <ArrowRight size={16} />
@@ -196,9 +192,9 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1140px] px-5">
 
         {/* NEWSLETTER */}
-        <div className="flex flex-col gap-8 border-b border-white/10 py-16 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-8 border-b border-white/10 py-10 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="text-[30px] font-extrabold text-white md:text-[36px]">
+            <h2 className="text-[28px] font-extrabold text-white md:text-[36px]">
               {t("Subscribe To Our Newsletter")}
             </h2>
             <p className="mt-2 text-[15px]">

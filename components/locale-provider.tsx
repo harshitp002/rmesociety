@@ -268,7 +268,6 @@ const messages: Record<Locale, Record<string, string>> = {
     "Field Notes": "फील्ड नोट्स",
     "Find a way to join in.": "जुड़ने का अपना तरीका खोजें।",
     "Find events": "कार्यक्रम खोजें",
-    "Find your way to take part": "भाग लेने का तरीका चुनें",
     "For many children, a welcoming space to learn can make all the difference. This campaign helps local partners create safe, joyful places where young people can read, ask questions and find encouragement.": "कई बच्चों के लिए सीखने की स्वागतपूर्ण जगह बहुत बड़ा बदलाव ला सकती है। यह अभियान स्थानीय सहयोगियों को ऐसी सुरक्षित और आनंदमय जगहें बनाने में मदद करता है जहाँ बच्चे पढ़ सकें, सवाल पूछ सकें और प्रोत्साहन पा सकें।",
     "Free to attend. Donations are welcome but never expected.": "कार्यक्रम में प्रवेश निःशुल्क है। दान का स्वागत है, पर इसकी अपेक्षा नहीं है।",
     "Full name": "पूरा नाम",

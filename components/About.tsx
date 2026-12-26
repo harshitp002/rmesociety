@@ -177,42 +177,6 @@ export default function AboutPage() {
         </dl>
       </div>
 
-      {/* ---------- Section nav ---------- */}
-      <nav
-        aria-label={t("About page sections")}
-        className="sticky top-0 z-30 mt-14 border-y border-[#12372e]/10 bg-white/85 backdrop-blur-md"
-      >
-        <ul className="container flex gap-2 overflow-x-auto py-3">
-          {nav.map(({ id, label }) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                className={`block whitespace-nowrap rounded-full px-4 py-2 text-[14px] font-bold transition-colors hover:bg-[#e8f3f0] ${focusRing}`}
-              >
-                {t(label)}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {/* ---------- Photo ---------- */}
-      <div className="container mt-12">
-        <figure className="relative h-[280px] overflow-hidden rounded-[28px] sm:h-[520px]">
-          <Image
-            src="/images/help/help11.png"
-            alt={t("Children and community members in South East Delhi")}
-            fill
-            priority
-            sizes="(min-width: 1280px) 1200px, 100vw"
-            className="object-cover"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#12372e]/70 via-transparent to-transparent" />
-          <figcaption className="absolute bottom-5 left-5 right-5 text-[14px] font-semibold text-white sm:bottom-8 sm:left-8">
-            {t("South East Delhi, where our work began.")}
-          </figcaption>
-        </figure>
-      </div>
 
       {/* ---------- Story ---------- */}
       <section id="story" className={section}>

@@ -4,10 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Fraunces, Nunito } from "next/font/google";
 import { useLocale } from "@/components/locale-provider";
-import {
-  Award, Eye, GraduationCap, HandHeart, Landmark, Map, MapPin, MessageCircle,
-  School, Sprout, Target, Users,
-} from "lucide-react";
+import { HandHeart, ArrowRight} from "lucide-react";
 
 const display = Fraunces({ subsets: ["latin"], weight: ["600"] });
 const body = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "800"] });
@@ -15,29 +12,26 @@ const body = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "800"] }
 const blocks = [
   {
     name: "Our mission",
-    Icon: Target,
     items: [
-      { text: "Strengthen the position and well-being of underserved communities", ItemIcon: HandHeart },
-      { text: "Bring education, health and livelihoods together", ItemIcon: GraduationCap },
-      { text: "Work with women, children, small and marginal farmers, and other vulnerable groups", ItemIcon: Sprout },
+      { text: "Strengthen the position and well-being of underserved communities." },
+      { text: "Bring education, health and livelihoods together." },
+      { text: "Work with women, children, small and marginal farmers, and other vulnerable groups." },
     ],
   },
   {
     name: "Our vision",
-    Icon: Eye,
     items: [
-      { text: "Communities help shape decisions about shared services", ItemIcon: Users },
-      { text: "Residents take part through women’s meetings, school sessions and village forums", ItemIcon: School },
-      { text: "Local priorities guide programmes in Delhi and Uttar Pradesh", ItemIcon: MapPin },
+      { text: "Communities help shape decisions about shared services." },
+      { text: "Residents take part through women’s meetings, school sessions and village forums." },
+      { text: "Local priorities guide programmes in Delhi and Uttar Pradesh." },
     ],
   },
   {
     name: "Excellence",
-    Icon: Award,
     items: [
-      { text: "Identify needs through village mapping and household visits", ItemIcon: Map },
-      { text: "Discuss priorities with women and students", ItemIcon: MessageCircle },
-      { text: "Decide through Gram Sabhas and village committees", ItemIcon: Landmark },
+      { text: "Identify needs through village mapping and household visits." },
+      { text: "Discuss priorities with women and students." },
+      { text: "Decide through Gram Sabhas and village committees." },
     ],
   },
 ];
@@ -116,28 +110,22 @@ export default function DonateSupport() {
             <h2 className={`${display.className} text-[38px] leading-[1.1] tracking-[-0.02em] text-white md:text-[54px]`}>
               <Words text={t("Your support helps communities shape their future")} step={90} />
             </h2>
-            <p className="mt-5 text-[16px] leading-8 text-[#c3d6d0]">
-              <Words
-                text={t("RME works with communities through education, village water, vocational skills, health awareness and leadership programmes. The 2026 organisational profile records work across Delhi and Uttar Pradesh.")}
-                delay={400}
-                step={20}
-              />
-            </p>
           </Reveal>
 
           <div className="mt-10 space-y-5">
-            {blocks.map(({ name, Icon, items }) => (
+            {blocks.map(({ name, items }) => (
               <Reveal key={name} className="rounded-[24px] bg-white/[0.07] p-6 sm:p-8">
                 <h3 className={`${display.className} flex items-center gap-4 text-[28px] text-[#ffc107]`}>
-                  <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#ffc107] text-[#0f3b32]">
-                    <Icon size={22} />
-                  </span>
                   <Words text={t(name)} delay={150} step={100} />
                 </h3>
                 <ul className="mt-5 space-y-3">
-                  {items.map(({ text, ItemIcon }, i) => (
-                    <li key={text} className="flex gap-3 text-[15px] font-semibold leading-7" style={{ transitionDelay: `${250 + i * 180}ms` }}>
-                      <ItemIcon aria-hidden="true" size={20} className="mt-1 shrink-0 text-[#ffc107]" />
+                  {items.map(({ text }, i) => (
+                    <li key={text} className="flex gap-2 text-[16px]  text-[#c3d6d0] font-normal leading-4" style={{ transitionDelay: `${250 + i * 180}ms` }}>
+
+                      <ArrowRight size={16}
+                        strokeWidth={2}
+                        className="h-[16px] w-[16px] shrink-0 text-[#ffc107] "
+                      />
                       <span><Words text={t(text)} delay={350 + i * 180} step={30} /></span>
                     </li>
                   ))}

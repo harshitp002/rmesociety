@@ -266,7 +266,6 @@ function WorkWithUsPage() {
       <section className="relative z-10 bg-[#fffdfa] py-12 sm:py-16">
         <div className="container">
           <div className="mx-auto max-w-[650px] text-center">
-            <span className="eyebrow"><T text="Find your way to take part" /></span>
             <h2 className="mt-2 font-title text-[32px] font-extrabold tracking-[-0.035em] text-[#12372e] sm:text-[42px]">
               <T text="Good work grows through connection." />
             </h2>

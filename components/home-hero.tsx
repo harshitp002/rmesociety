@@ -105,14 +105,14 @@ import { useLocale } from "@/components/locale-provider";
 
 const slides = [
   {
-    image: "/images/home/herosection1.png",
+    image: "/images/home/herosection2.png",
     imageAlt: "Women attending a leadership development training",
     eyebrow: "Women’s leadership",
     title: "Leadership begins with opportunity",
     description: "RME’s Nai Roshni camps connected women in East and South-East Delhi with rights, health, girls’ education and public schemes.",
   },
   {
-    image: "/images/home/herosection2.png",
+    image: "/images/home/herosection12.png",
     imageAlt: "Participants at a women’s leadership development programme",
     eyebrow: "Learning and confidence",
     title: "When women learn, communities grow stronger",
@@ -126,7 +126,7 @@ const slides = [
     description: "RME’s community sessions share practical information on health, water safety, road safety and civic participation.",
   },
   {
-    image: "/images/home/herosection4.webp",
+    image: "/images/home/hero4.png",
     imageAlt: "Community members and guests at an RME event",
     eyebrow: "Community-led action",
     title: "Local relationships build lasting progress",
@@ -196,7 +196,7 @@ export function HomeHero() {
             <p className="mb-4 text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#ffc107]">
               {t(slides[active].eyebrow)}
             </p>
-            <h1 className="text-balance font-title text-[clamp(36px,5.6vw,68px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
+            <h1 className="text-balance font-title text-[clamp(36px,5.6vw,68px)] text-20 font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
               {t(slides[active].title)}
             </h1>
             <p className="mb-0 mt-5 max-w-[580px] text-[17px] leading-8 text-white/90">
