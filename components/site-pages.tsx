@@ -641,7 +641,7 @@ function ProgramImagePlaceholder({
   );
 }
 
-function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) {
+export function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) {
   const featuredImage = program.profileDetails.find((detail) => detail.image)?.image;
 
   return (
@@ -650,13 +650,7 @@ function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) 
         <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-32 -z-10 h-[520px] w-[520px] rounded-full border border-[#d6bd69]/35" />
         <div className="container grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal className="relative z-10">
-            <nav className="mb-8 flex flex-wrap items-center gap-2 text-[12px] font-semibold text-[#718078]">
-              <Link href="/" className="transition-colors hover:text-[#12372e]"><T text="Home" /></Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/#programs" className="transition-colors hover:text-[#12372e]"><T text="Programs" /></Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page" className="text-[#12372e]"><T text={program.title} /></span>
-            </nav>
+
            
             <h1 className="mt-5 max-w-[650px] text-[42px] font-extrabold leading-[1.05] tracking-[-0.05em] text-[#12372e] sm:text-[56px] lg:text-[62px]">
               <T text={program.title} />

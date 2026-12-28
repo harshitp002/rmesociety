@@ -57,6 +57,8 @@ h3 { font-size: 1.35rem; font-weight: 660; }
 .main-nav { position: absolute; left: 50%; display: flex; align-items: center; gap: clamp(12px, 1.55vw, 24px); transform: translateX(-50%); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .main-nav > a, .nav-trigger { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 29px 0; cursor: pointer; transition: color .2s ease; }
 .main-nav > a:hover, .nav-trigger:hover { color: var(--leaf); }
+.main-nav > a[aria-current="page"], .nav-trigger[aria-current="page"] { position: relative; color: var(--leaf); font-weight: 800; }
+.main-nav > a[aria-current="page"]::after, .nav-trigger[aria-current="page"]::after { position: absolute; right: 0; bottom: 18px; left: 0; height: 2px; background: var(--leaf); content: ""; }
 .nav-group { position: relative; }
 .nav-trigger svg { transition: transform .18s ease; }
 .nav-group:hover .nav-trigger svg, .nav-group:focus-within .nav-trigger svg { transform: rotate(180deg); }
@@ -66,6 +68,7 @@ h3 { font-size: 1.35rem; font-weight: 660; }
 .nav-menu a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 11px; border-radius: 5px; font-size: 12px; }
 .nav-menu a svg { color: var(--leaf); }
 .nav-menu a:hover { background: var(--cream); color: var(--leaf); }
+.nav-menu a[aria-current="page"] { background: #eef6f4; color: var(--leaf); font-weight: 800; }
 .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 17px; }
 .icon-button { display: grid; place-items: center; background: transparent; border: 0; padding: 6px; cursor: pointer; }
 .mobile-toggle { display: none; }
@@ -444,6 +447,7 @@ textarea.text-field { resize: vertical; }
   .main-nav { position: absolute; top: 100%; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 20px; transform: none; background: white; border-top: 1px solid var(--line); box-shadow: 0 18px 30px rgba(10,40,30,.12); }
   .main-nav.is-open { display: flex; flex-direction: column; }
   .main-nav > a, .nav-trigger { width: 100%; justify-content: space-between; padding: 12px 3px; border-bottom: 1px solid #f0f1ee; }
+  .main-nav > a[aria-current="page"]::after, .nav-trigger[aria-current="page"]::after { bottom: 0; }
   .mobile-donate { display: flex; color: var(--forest); }
   .nav-group { width: 100%; }
   .nav-menu { position: static; display: none; width: 100%; padding: 4px 10px; border: 0; box-shadow: none; opacity: 1; visibility: visible; transform: none; }

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, MapPin, Menu, Phone, X, Send } from "lucide-react";
 import { brand, navGroups, programs } from "@/content/site-data";
@@ -32,19 +33,36 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
   const { locale, setLocale, t } = useLocale();
+  const pathname = usePathname();
 
-  const renderNavGroup = (group: (typeof navGroups)[number]) => (
-    <div className={`nav-group ${expandedGroup === group.label ? "is-expanded" : ""}`} key={group.label}>
-      <button className="nav-trigger" aria-expanded={expandedGroup === group.label} onClick={() => setExpandedGroup(expandedGroup === group.label ? null : group.label)}>
-        {t(group.label)}<ChevronDown size={14} />
-      </button>
-      <div className="nav-menu">
-        {group.links.map((item) => (
-          <Link key={`${item.label}-${item.href}`} href={item.href} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t(item.label)}</Link>
-        ))}
+  const renderNavGroup = (group: (typeof navGroups)[number]) => {
+    const groupIsCurrent = group.links.some((item) => item.href === pathname);
+
+    return (
+      <div className={`nav-group ${expandedGroup === group.label ? "is-expanded" : ""}`} key={group.label}>
+        <button
+          className="nav-trigger"
+          aria-expanded={expandedGroup === group.label}
+          aria-current={groupIsCurrent ? "page" : undefined}
+          onClick={() => setExpandedGroup(expandedGroup === group.label ? null : group.label)}
+        >
+          {t(group.label)}<ChevronDown size={14} />
+        </button>
+        <div className="nav-menu">
+          {group.links.map((item) => (
+            <Link
+              key={`${item.label}-${item.href}`}
+              href={item.href}
+              aria-current={item.href === pathname ? "page" : undefined}
+              onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}
+            >
+              {t(item.label)}
+            </Link>
+          ))}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <header className="site-header">
@@ -54,11 +72,11 @@ export function SiteHeader() {
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label={t("Main navigation")}>
-          <Link className="nav-home" href="/" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Home")}</Link>
-          <Link href="/about" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("About Us")}</Link>
+          <Link className="nav-home" href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Home")}</Link>
+          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("About Us")}</Link>
           {navGroups.filter((group) => group.label === "Programs").map(renderNavGroup)}
-          <Link href="/gallery" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Gallery")}</Link>
-          <Link href="/events" onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Events")}</Link>
+          <Link href="/gallery" aria-current={pathname === "/gallery" ? "page" : undefined} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Gallery")}</Link>
+          <Link href="/events" aria-current={pathname === "/events" ? "page" : undefined} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Events")}</Link>
           {navGroups.filter((group) => group.label === "Contact Us").map(renderNavGroup)}
         </nav>
         <div className="nav-actions flex items-center gap-3">
