@@ -7,7 +7,7 @@ import { Reveal } from "@/components/reveal";
 import { AddToCartButton, BasketPanel } from "@/components/shop-cart";
 import { HomeHero } from "@/components/home-hero";
 import { CampaignGrid, PageHero, SectionHeading, StoryGrid, TeamGrid } from "@/components/sections";
-import { EventsCalendar } from "@/components/events-calendar";
+import EventsPageComponent from "@/components/EventsPage";
 import { CommunityPageHero } from "@/components/community-page-hero";
 import CharitySection from "./charity";
 import DonationBanner from "./donate";
@@ -179,7 +179,7 @@ function WorkWithUsPage() {
 }
 
 function EventsPage() {
-  return <EventsCalendar />;
+  return <EventsPageComponent />;
 }
 
 function EventDetailPage() {

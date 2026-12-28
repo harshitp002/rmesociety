@@ -4,10 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   ArrowRight,
-  Bell,
   CalendarDays,
   CalendarRange,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock3,
@@ -18,6 +16,7 @@ import {
 import { events } from "@/content/site-data";
 import { CommunityPageHero } from "@/components/community-page-hero";
 import { useLocale } from "@/components/locale-provider";
+import SubscribeCalendarMenu from "@/components/SubscribeCalendarMenu";
 
 type ViewMode = "list" | "month" | "day";
 
@@ -27,12 +26,11 @@ const viewOptions: { value: ViewMode; label: string; icon: typeof List }[] = [
   { value: "day", label: "Day", icon: CalendarRange },
 ];
 
-export function EventsCalendar() {
+export default function EventsPage() {
   const { t } = useLocale();
   const [query, setQuery] = useState("");
   const [view, setView] = useState<ViewMode>("list");
   const [month, setMonth] = useState("all");
-  const [subscribeOpen, setSubscribeOpen] = useState(false);
   const months = useMemo(() => Array.from(new Set(events.map((event) => event.date.month))), []);
   const monthOptions = ["all", ...months];
   const monthIndex = monthOptions.indexOf(month);
@@ -142,28 +140,7 @@ export function EventsCalendar() {
               </h2>
             </div>
 
-            <div className="relative">
-              <button
-                type="button"
-                aria-expanded={subscribeOpen}
-                onClick={() => setSubscribeOpen((open) => !open)}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#00715d]/35 bg-white px-4 text-[11px] font-bold text-[#00715d] transition hover:bg-[#f1f7f2]"
-              >
-                <Bell size={14} />
-                {t("Get event updates")}
-                <ChevronDown size={13} className={`transition-transform ${subscribeOpen ? "rotate-180" : ""}`} />
-              </button>
-              {subscribeOpen && (
-                <div className="absolute right-0 top-full z-20 mt-2 w-64 rounded-2xl border border-[#e7e5dc] bg-white p-4 shadow-xl">
-                  <p className="mb-3 text-[12px] leading-5 text-[#667471]">
-                    {t("Contact RME to hear about upcoming community events.")}
-                  </p>
-                  <Link href="/contact" className="inline-flex items-center gap-2 text-[12px] font-extrabold text-[#00715d]">
-                    {t("Contact us")} <ArrowRight size={14} />
-                  </Link>
-                </div>
-              )}
-            </div>
+            <SubscribeCalendarMenu />
           </div>
 
           {filteredEvents.length ? (
