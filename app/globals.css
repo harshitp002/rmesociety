@@ -32,7 +32,7 @@ body { font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif; }
 .brand { font-family: var(--font-rubik), ui-sans-serif, system-ui, sans-serif; }
 .main-nav, .nav-trigger, .nav-menu { font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif; }
 a { color: inherit; text-decoration: none; }
-button { color: inherit; }
+button { color: inherit; border-radius: 9999px; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif; line-height: 1.1; letter-spacing: -.035em; }
@@ -90,7 +90,7 @@ h3 { font-size: 1.35rem; font-weight: 660; }
 .program-event-gallery[data-count="4"] > :nth-child(3) { grid-column: span 3; grid-row: span 2; }
 .program-event-gallery[data-count="4"] > :nth-child(4) { grid-column: span 6; grid-row: span 2; }
 
-.button { display: inline-flex; justify-content: center; align-items: center; gap: 11px; min-height: 52px; padding: 0 23px; border: 1px solid transparent; border-radius: 4px; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+.button { display: inline-flex; justify-content: center; align-items: center; gap: 11px; min-height: 52px; padding: 0 23px; border: 1px solid transparent; border-radius: 9999px; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .button-small { min-height: 42px; padding: 0 16px; }
 .button-gold { color: var(--forest-deep); background: var(--gold); }
@@ -303,7 +303,7 @@ h3 { font-size: 1.35rem; font-weight: 660; }
 .form-heading h2 { margin: 0 0 4px; color: var(--forest); font-size: 21px; }
 .form-heading p { margin: 0; color: var(--muted); font-size: 11px; }
 .choice-row, .amount-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
-.choice-pill, .amount-choice { min-height: 43px; border: 1px solid var(--line); border-radius: 4px; background: white; font-size: 12px; font-weight: 700; cursor: pointer; }
+.choice-pill, .amount-choice { min-height: 43px; border: 1px solid var(--line); border-radius: 9999px; background: white; font-size: 12px; font-weight: 700; cursor: pointer; }
 .choice-pill.selected, .amount-choice.selected { color: var(--forest); background: #fff3cc; border-color: #e8c85e; }
 .amount-grid { grid-template-columns: repeat(4, 1fr); }
 .amount-choice { min-height: 42px; }

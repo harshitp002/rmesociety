@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Fraunces, Nunito } from "next/font/google";
 import { useLocale } from "@/components/locale-provider";
-import { HandHeart, ArrowRight} from "lucide-react";
+import {  ArrowRight } from "lucide-react";
 
 const display = Fraunces({ subsets: ["latin"], weight: ["600"] });
 const body = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "800"] });
@@ -147,16 +147,18 @@ export default function DonateSupport() {
         {/* Images on the right: they slide in from the top, left and right */}
         <div className="lg:sticky lg:top-8 lg:self-start">
           <Reveal className="ds-top ds-image overflow-hidden rounded-2xl">
-            <img src="/images/help/help11.png" alt={t("Children looking through a wooden window")} className="h-[360px] w-full object-cover sm:h-[440px]" />
+            <img src="/images/help/help33.png" alt={t("Children looking through a wooden window")} className="h-[360px] w-full object-cover sm:h-[440px]" />
           </Reveal>
           <div className="mt-4 grid grid-cols-[1.6fr_1fr] gap-4">
             <Reveal className="ds-left ds-image overflow-hidden rounded-2xl">
-              <img src="/images/help/help22.png" alt={t("Smiling child running")} className="h-[220px] w-full object-cover" />
+              <img src="/images/help/help11.png" alt={t("Smiling child running")} className="h-[220px] w-full object-cover" />
             </Reveal>
-            <Reveal className="ds-right">
-              <div aria-hidden="true" className="flex h-[220px] items-center justify-center rounded-2xl bg-[#ffc107] text-[#0f3b32]">
-                <HandHeart size={72} strokeWidth={1.4} className="ds-float" />
-              </div>
+            <Reveal className="ds-right ds-image overflow-hidden rounded-2xl">
+              <img
+                src="/images/help/help22.png"
+                alt={t("Community programme photo")}
+                className="h-[220px] w-full object-cover"
+              />
             </Reveal>
           </div>
         </div>

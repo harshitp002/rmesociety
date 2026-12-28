@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { HandHeart, X } from "lucide-react";
+import { HandHeart, HeartHandshake, type LucideIcon } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 
 // Torn edges: [x%, y%] points, top to bottom
@@ -35,8 +35,7 @@ const ANIMATIONS = `
   .vd-show .vd-right  { animation: vd-from-right .9s cubic-bezier(.2,.8,.2,1) both; }
   .vd-show .vd-center { animation: vd-zoom 1.4s ease-out .2s both; }
   .vd-show .vd-item   { animation: vd-up .7s ease-out both; }
-
-  .vd-show .vd-float { animation: vd-float 3s ease-in-out 1.6s infinite; }
+  .vd-show .vd-float  { animation: vd-float 3s ease-in-out 1.6s infinite; }
 }
 
 @keyframes vd-from-left  { from { opacity: 0; transform: translateX(-100%); } to { opacity: 1; transform: none; } }
@@ -49,11 +48,15 @@ const ANIMATIONS = `
 const delay = (seconds: number): CSSProperties => ({ animationDelay: `${seconds}s` });
 
 function Content({
+  icon: Icon,
+  tagline,
   title,
   href,
   label,
   buttonClass,
 }: {
+  icon: LucideIcon;
+  tagline: string;
   title: string;
   href: string;
   label: string;
@@ -64,10 +67,10 @@ function Content({
   return (
     <div className="relative z-10 flex flex-col items-center text-center text-white">
       <div className="vd-item mb-7" style={delay(0.5)}>
-        <HandHeart size={70} strokeWidth={1.8} className="vd-float" />
+        <Icon size={70} strokeWidth={1.8} className="vd-float" />
       </div>
       <p className="vd-item mb-2 text-[13px] font-medium" style={delay(0.65)}>
-        {t("We Give Child A Gift Of A Education")}
+        {t(tagline)}
       </p>
       <h2
         className="vd-item mb-8 text-[30px] font-extrabold leading-tight lg:text-[36px]"
@@ -89,10 +92,8 @@ function Content({
 }
 
 export default function VolunteerDonation() {
-  const [videoOpen, setVideoOpen] = useState(false);
   const [show, setShow] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const { t } = useLocale();
 
   // Start the animations when the banner scrolls into view
   useEffect(() => {
@@ -138,6 +139,8 @@ export default function VolunteerDonation() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(270deg,#0c0c0c_0%,#0c0c0c_25%,rgba(12,12,12,0.9)_55%,rgba(12,12,12,0.76)_100%)]" />
             <Content
+              icon={HeartHandshake}
+              tagline="Share Your Time And Skills With Us"
               title="Become A Volunteer?"
               href="/become-volunteer"
               label="Contact Now"
@@ -173,6 +176,8 @@ export default function VolunteerDonation() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,#00715d_0%,#00715d_15%,rgba(0,113,93,0.78)_35%,rgba(0,90,74,0.55)_65%,rgba(30,45,42,0.65)_100%)]" />
             <Content
+              icon={HandHeart}
+              tagline="We Give A Child The Gift Of Education"
               title="Make Donation To Us?"
               href="/donate-us"
               label="Donate Now"
@@ -181,33 +186,6 @@ export default function VolunteerDonation() {
           </div>
         </div>
       </section>
-
-      {/* VIDEO MODAL */}
-      {videoOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5"
-          onClick={() => setVideoOpen(false)}
-        >
-          <div
-            className="relative w-full max-w-4xl rounded-xl bg-black p-3"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setVideoOpen(false)}
-              aria-label={t("Close video")}
-              className="absolute -top-12 right-0 rounded-full bg-white p-2 text-black"
-            >
-              <X size={22} />
-            </button>
-            <video
-              controls
-              autoPlay
-              className="aspect-video w-full rounded-lg"
-              src="/videos/charity-intro.mp4"
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -2,14 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/locale-provider";
+import Link from "next/link";
+
 
 const photos = [
-  { src: "/images/help/help11.png", title: "Education", size: "col-span-2 row-span-2", from: "gl-left" },
-  { src: "/images/help/help22.png", title: "Village drinking water", size: "col-span-2", from: "gl-top" },
-  { src: "/images/help/help11.png", title: "Skills training", size: "", from: "gl-bottom" },
-  { src: "/images/help/help22.png", title: "Health camps", size: "", from: "gl-right" },
-  { src: "/images/help/help22.png", title: "Women’s meetings", size: "col-span-2", from: "gl-left" },
-  { src: "/images/help/help11.png", title: "Plantation drives", size: "col-span-2", from: "gl-right" },
+  { src: "/images/homegallery/gallery-jaljeevanmission.png", title: "Jal Jeevan Mission", size: "col-span-2 row-span-2", from: "gl-left" },
+  { src: "/images/homegallery/gallery-education.png", title: "Education", size: "col-span-2", from: "gl-top" },
+  { src: "/images/homegallery/gallery-childdevelopment.png", title: "Child Development", size: "", from: "gl-bottom" },
+  { src: "/images/homegallery/gallery-womenempowerment.png", title: "Women Empowerment", size: "", from: "gl-right" },
+  { src: "/images/homegallery/gallery-nairoshani.png", title: "Nai Roshani", size: "col-span-2", from: "gl-left" },
+  { src: "/images/homegallery/gallery-nukkadnatak.png", title: "Nukkad Natak", size: "col-span-2", from: "gl-right" },
 ];
 
 const css = `
@@ -56,15 +58,15 @@ export default function Gallery() {
       <div className="relative mx-auto max-w-7xl">
         <header className="mx-auto mb-10 max-w-[680px] text-center">
           <h2 className="text-[36px] font-extrabold leading-tight text-white sm:text-[52px]">
-            {t("Our work in pictures").split(" ").map((word, i) => (
-              <span key={word}>
+            {t("Moments from our work").split(" ").map((word, i) => (
+              <span key={i}>
                 <span className="gl-word" style={{ transitionDelay: `${i * 120}ms` }}>{word}</span>{" "}
               </span>
             ))}
           </h2>
           <span aria-hidden="true" className="gl-line mx-auto mt-4 block h-1.5 rounded-full bg-[#ffc107]" />
           <p className="mt-4 text-[16px] leading-7 text-white/80">
-            {t("Classrooms, village meetings and community drives from Delhi and Uttar Pradesh.")}
+            {t("See how our work reaches people across Delhi and Uttar Pradesh.")}
           </p>
         </header>
 
@@ -86,6 +88,15 @@ export default function Gallery() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/gallery"
+            className="inline-block rounded-full bg-[#ffc107] px-6 py-3 text-[15px] font-bold text-[#12372e] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc107]"
+          >
+            {t("See more photos in our gallery")}
+          </Link>
+        </div>
       </div>
 
       <dialog

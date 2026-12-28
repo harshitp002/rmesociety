@@ -245,6 +245,17 @@ export const programs: Program[] = [
 
 export const navGroups = [
   {
+    label: "About Us",
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Our Journey", href: "/about/our-journey" },
+      { label: "Our Team", href: "/about/our-team" },
+      { label: "Our Approach", href: "/about/our-approach" },
+      { label: "Impact & Achievements", href: "/about/impact-achievements" },
+      { label: "Governance", href: "/about/governance" },
+    ],
+  },
+  {
     label: "Programs",
     links: programs.map((program) => ({ label: program.title, href: program.href })),
   },
@@ -369,6 +380,11 @@ export const faqs = [
 export const siteRoutes = [
   { path: "/", title: "Home" },
   { path: "/about", title: "About" },
+  { path: "/about/our-journey", title: "Our Journey" },
+  { path: "/about/our-team", title: "Our Team" },
+  { path: "/about/our-approach", title: "Our Approach" },
+  { path: "/about/impact-achievements", title: "Impact & Achievements" },
+  { path: "/about/governance", title: "Governance" },
   { path: "/our-causes", title: "Campaigns" },
   { path: "/cause-details", title: "Campaign story" },
   { path: "/donate-us", title: "Donate" },

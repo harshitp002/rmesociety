@@ -73,7 +73,7 @@ export function SiteHeader() {
         </button>
         <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label={t("Main navigation")}>
           <Link className="nav-home" href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Home")}</Link>
-          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("About Us")}</Link>
+          {navGroups.filter((group) => group.label === "About Us").map(renderNavGroup)}
           {navGroups.filter((group) => group.label === "Programs").map(renderNavGroup)}
           <Link href="/gallery" aria-current={pathname === "/gallery" ? "page" : undefined} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Gallery")}</Link>
           <Link href="/events" aria-current={pathname === "/events" ? "page" : undefined} onClick={() => { setMenuOpen(false); setExpandedGroup(null); }}>{t("Events")}</Link>
