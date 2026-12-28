@@ -226,7 +226,7 @@ import { GraduationCap, HeartPulse, Landmark, Smartphone, Users, Wallet } from "
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 // Put your own photos in /public/images/nai-roshni/
-const IMG = "/images/nai-roshni";
+const IMG = "/images/profile";
 
 const stats = [
   ["300", "women trained"],
@@ -322,7 +322,7 @@ function Row({ title, image, alt, flip = false, children }: { title: string; ima
           <div className="jj-fade">{children}</div>
         </div>
         <div className={`jj-img aspect-[4/3] overflow-hidden bg-[#f3f7f5] ${flip ? "md:order-first" : ""}`}>
-          <img src={`${IMG}/${image}`} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+          <img src={image.startsWith("/") ? image : `${IMG}/${image}`} alt={alt} loading="lazy" className="h-full w-full object-cover" />
         </div>
       </div>
     </Reveal>
@@ -336,7 +336,7 @@ export default function NaiRoshniPage() {
 
       {/* Same hero style as the home page */}
       <section className="relative isolate flex min-h-[600px] items-end lg:min-h-[680px]">
-        <img src={`${IMG}/hero.jpg`} alt="Women at a Nai Roshni training camp" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src="/images/profile/nai-roshni-camp.jpg" alt="Women at a Nai Roshni training camp" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(7,37,30,.92)_0%,rgba(7,37,30,.55)_45%,rgba(7,37,30,0)_75%)]" />
         <Reveal className="container pb-12 pt-40 text-white">
           <h1 className="max-w-[820px] font-title text-[clamp(36px,5.6vw,68px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
@@ -355,7 +355,7 @@ export default function NaiRoshniPage() {
         </Reveal>
       </section>
 
-      <Row title="About Nai Roshni" image="participants-1.jpg" alt="Training camp participants">
+      <Row title="About Nai Roshni" image="/images/programs/nai-roshani.png" alt="Nai Roshni programme">
         <p className="text-[18px] leading-8">
           RME organised leadership development camps in East and South-East Delhi, with support from the
           Ministry of Minority Affairs.
@@ -372,7 +372,7 @@ export default function NaiRoshniPage() {
       </Row>
 
       <div className="bg-[#f3f7f5]">
-        <Row title="What women learned" image="participants-2.jpg" alt="Group session" flip>
+        <Row title="What women learned" image="/images/homegallery/gallery-nairoshani.png" alt="Women participating in Nai Roshni activities" flip>
           <ul>
             {topics.map(({ Icon, title }) => (
               <li key={title} className="flex items-center gap-4 border-b border-[#12372e]/15 py-3.5 text-[17px] font-bold">
@@ -384,7 +384,7 @@ export default function NaiRoshniPage() {
         </Row>
       </div>
 
-      <Row title="Inside a training camp" image="products-1.jpg" alt="Handmade products">
+      <Row title="Inside a training camp" image="self-help-bags.jpg" alt="Women’s skills and self-help products">
         <ul className="space-y-5">
           {camp.map(([title, text]) => (
             <li key={title}>

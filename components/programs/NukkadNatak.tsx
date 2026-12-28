@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-// Put your own photos in /public/images/natak/
-const IMG = "/images/natak";
+const IMG = "/images/programs";
 
 const villages = [
   ["Hamidabad", "Faizullapur", "Goripur", "Jawaharnagar"],
@@ -15,12 +14,9 @@ const villages = [
 
 // Fill "place" only when you know where that photo was taken
 const gallery = [
-  { file: "performance-1.jpg", place: "" },
-  { file: "performance-2.jpg", place: "" },
-  { file: "performance-3.jpg", place: "" },
-  { file: "performance-4.jpg", place: "" },
-  { file: "performance-5.jpg", place: "" },
-  { file: "performance-6.jpg", place: "" },
+  { file: "/images/homegallery/gallery-nukkadnatak.png", place: "" },
+  { file: "/images/gallery/programs/jal jeevan mission/baghu/gallery-nukkadnatak.png", place: "" },
+  { file: "/images/homegallery/gallery-womenempowerment.png", place: "Community programme" },
 ];
 
 const css = `
@@ -101,7 +97,7 @@ export default function NukkadNatakPage() {
             </p>
           </div>
           <div className="jj-img mt-12 aspect-[4/3] overflow-hidden bg-[#f3f7f5] md:aspect-[21/9]">
-            <img src={`${IMG}/hero.jpg`} alt="Street theatre performance" className="h-full w-full object-cover" />
+            <img src="/images/programs/nukkad-natak.png" alt="Street theatre performance" className="h-full w-full object-cover" />
           </div>
         </Reveal>
       </section>
@@ -147,7 +143,7 @@ export default function NukkadNatakPage() {
                 style={{ transitionDelay: `${i * 100}ms` }}
               >
                 <img
-                  src={`${IMG}/${file}`}
+                  src={file.startsWith("/") ? file : `${IMG}/${file}`}
                   alt={place ? `Street play in ${place}` : "Street play performance"}
                   loading="lazy"
                   className="h-full w-full object-cover"

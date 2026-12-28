@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-// Put your own programme photos in /public/images/jjm/
-const IMG = "/images/jjm";
+const IMG = "/images/gallery/programs/jal jeevan mission";
 
 const stats = [
   ["600", "Gram Panchayats"],
@@ -30,10 +29,10 @@ const journey = [
 ];
 
 const gallery = [
-  ["village-meeting.jpg", "Village meeting"],
-  ["committee.jpg", "Water committee"],
-  ["water-testing.jpg", "Water testing"],
-  ["school-hygiene.jpg", "School hygiene"],
+  ["baghu/baghu.jpg", "Village meeting"],
+  ["baghu/exit3.jpg", "Water committee"],
+  ["phulera/Phulera1.jpg", "Water testing"],
+  ["hamidabad/hamidabad2.jpg", "School hygiene"],
 ];
 
 const css = `
@@ -102,18 +101,27 @@ export default function JalJeevanMissionPage() {
       <style>{css}</style>
 
       {/* Hero */}
-      <section className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-[#0f2a25] text-white">
-        <img src={`${IMG}/hero.jpg`} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07251e] via-[#07251e]/60 to-transparent" />
-        <Reveal className={`${wrap} w-full pb-14 pt-32`}>
-          <p className="jj-fade mb-4 font-bold text-[#ffc107]">Jal Jeevan Mission</p>
-          <h1 className="max-w-[860px] text-[38px] font-extrabold leading-[1.1] text-white md:text-[64px]">
-            <Words text="Bringing safe water and community participation to villages" />
-          </h1>
-          <p className="jj-fade mt-5 max-w-[620px] text-[18px] leading-8 text-white/85">
-            Supporting village communities to plan, monitor and manage drinking-water services.
-          </p>
-        </Reveal>
+      <section className="bg-[#0f2a25] py-14 text-white sm:py-20 lg:py-24">
+        <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16`}>
+          <Reveal className="relative z-10">
+            <p className="jj-fade mb-4 font-bold text-[#ffc107]">Jal Jeevan Mission</p>
+            <h1 className="max-w-[700px] text-[38px] font-extrabold leading-[1.1] text-white md:text-[64px]">
+              <Words text="Bringing safe water and community participation to villages" />
+            </h1>
+            <p className="jj-fade mt-5 max-w-[620px] text-[18px] leading-8 text-white/85">
+              Supporting village communities to plan, monitor and manage drinking-water services.
+            </p>
+          </Reveal>
+          <Reveal>
+            <figure className="overflow-hidden rounded-[24px] border border-white/10 bg-[#12372e]">
+              <img
+                src="/images/programs/jal-jeevan-program.png"
+                alt="Schoolchildren holding a Jal Jeevan Mission campaign banner in Baghpat"
+                className="block h-auto w-full object-contain"
+              />
+            </figure>
+          </Reveal>
+        </div>
       </section>
 
       {/* Introduction and statistics */}
@@ -180,8 +188,8 @@ export default function JalJeevanMissionPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {gallery.map(([file, caption]) => (
               <figure key={file}>
-                <div className="jj-img aspect-[4/3] overflow-hidden bg-[#f3f7f5]">
-                  <img src={`${IMG}/${file}`} alt={caption} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
+                <div className="jj-img aspect-[3/2] overflow-hidden bg-[#f3f7f5]">
+                  <img src={`${IMG}/${file}`} alt={caption} loading="lazy" className="h-full w-full object-contain transition-transform duration-700 hover:scale-[1.02]" />
                 </div>
                 <figcaption className="mt-2 text-[14px] font-bold">{caption}</figcaption>
               </figure>

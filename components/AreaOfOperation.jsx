@@ -267,9 +267,7 @@ export default function AreaOfOperation() {
           </div>
         </div>
 
-        <p className="mb-0 mt-8 border-t border-[#12372e]/15 pt-5 text-[13px] leading-6 text-[#4d5f57]">
-          {t("Nai Roshni camps also ran in East and South-East Delhi, and minority awareness events in Delhi. RME is registered to operate across India.")}
-        </p>
+
       </div>
     </section>
   );

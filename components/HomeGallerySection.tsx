@@ -94,7 +94,7 @@ export default function Gallery() {
             href="/gallery"
             className="inline-block rounded-full bg-[#ffc107] px-6 py-3 text-[15px] font-bold text-[#12372e] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc107]"
           >
-            {t("See more photos in our gallery")}
+            {t("View All Photos")}
           </Link>
         </div>
       </div>

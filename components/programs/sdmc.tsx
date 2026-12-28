@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-// Put your own photos in /public/images/sdmc/
-const IMG = "/images/sdmc";
+const IMG = "/images/profile";
 
 const details = [
   ["Location", "Badarpur, Delhi"],
@@ -15,22 +14,20 @@ const details = [
 const skills = [
   {
     title: "Learning the skill",
-    image: "learning.jpg",
+    image: "tailoring-practice.jpg",
     alt: "Instructor demonstrating tailoring",
     text: "Women joined cutting and tailoring classes and received practical training close to home.",
   },
   {
     title: "Putting skills into practice",
-    image: "practice.jpg",
+    image: "self-help-purse.jpg",
     alt: "Participant working at a sewing machine",
     text: "Sewing machines funded through the municipal partnership supported hands-on work. The programme aimed to give women a route to earning independently.",
   },
 ];
 
 const gallery = [
-  ["machines.jpg", "Sewing machines"],
-  ["demonstration.jpg", "Instructor demonstration"],
-  ["participants.jpg", "Participants at work"],
+  ["self-help-bags.jpg", "Finished craft products"],
 ];
 
 const css = `
@@ -114,7 +111,7 @@ export default function VocationalTrainingPage() {
         </Reveal>
         <Reveal className="min-h-[360px]">
           <div className="jj-img relative h-full min-h-[360px]">
-            <img src={`${IMG}/hero.jpg`} alt="Women learning tailoring" className="absolute inset-0 h-full w-full object-cover" />
+            <img src="/images/profile/tailoring-class.jpg" alt="Women learning tailoring" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </Reveal>
       </section>

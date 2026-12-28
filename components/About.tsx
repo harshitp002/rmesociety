@@ -39,21 +39,29 @@ const programmes = [
     title: "Village drinking water",
     count: "5 projects",
     copy: "Since 2021, preparing villages in Baghpat and Bijnor to plan, manage and test their own drinking water: source mapping, committee training, field test kits and school hygiene.",
+    image: "/images/programs/jal-jeevan-program.png",
+    imageAlt: "Community members taking part in a Jal Jeevan Mission water programme",
   },
   {
     title: "Education and skills",
     count: "6 projects",
     copy: "A primary learning centre, computer and vocational training in Badarpur, community libraries, skills classes in Kanpur and career coaching in Bahraich.",
+    image: "/images/profile/computer-class.jpg",
+    imageAlt: "Learners taking part in a computer training class",
   },
   {
     title: "Women and minorities",
     count: "3 programmes",
     copy: "Nai Roshni leadership camps (300 women received stipends in 2017-18), minority and Urdu seminars, and International Women’s Day meetings.",
+    image: "/images/profile/nai-roshni-camp.jpg",
+    imageAlt: "Women attending a Nai Roshni leadership development programme",
   },
   {
     title: "Health, safety and civic life",
     count: "5 programmes",
     copy: "Truck-driver eye screening, road safety, village health sessions, plantation drives and national day events.",
+    image: "/images/programs/awareness.png",
+    imageAlt: "Community awareness programme participants",
   },
 ];
 
@@ -94,17 +102,15 @@ const funders = [
 const ink = "text-[#12372e]";
 const muted = "text-[#4d5f57]";
 const section = "scroll-mt-20 py-20 md:py-28";
-const eyebrow = "text-[12px] font-extrabold uppercase tracking-[0.18em]";
 const h2 = "font-title text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[48px]";
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffc107]";
 
-function SectionHeading({ kicker, title, intro }: { kicker: string; title: string; intro?: string }) {
+function SectionHeading({ title, intro }: { title: string; intro?: string }) {
   const { t } = useLocale();
   return (
     <header className="max-w-[720px]">
-      <p className={`${eyebrow} text-[#3f6b60]`}>{t(kicker)}</p>
-      <h2 className={`${h2} mt-3`}>{t(title)}</h2>
+      <h2 className={h2}>{t(title)}</h2>
       {intro && <p className={`mt-5 text-[17px] leading-8 ${muted}`}>{t(intro)}</p>}
     </header>
   );
@@ -149,8 +155,8 @@ export default function AboutPage() {
 
           <figure className="relative min-h-[300px] overflow-hidden rounded-[28px] border border-white/10 sm:min-h-[400px]">
             <Image
-              src="/images/programs/jal-jeevan-program.png"
-              alt={t("Schoolchildren hold a Jal Jeevan Mission campaign banner in Baghpat, Uttar Pradesh.")}
+              src="/images/homegallery/gallery-education.png"
+              alt={t("Children taking part in a community learning session.")}
               fill
               priority
               sizes="(min-width: 1024px) 40vw, 100vw"
@@ -182,7 +188,7 @@ export default function AboutPage() {
       <section id="story" className={section}>
         <div className="container grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading kicker="Our story" title="Why we exist" />
+            <SectionHeading title="Why we exist" />
             <blockquote className="mt-8 border-l-4 border-[#ffc107] pl-6 text-[22px] font-semibold leading-[1.5] sm:text-[28px]">
               {t("To strengthen the position and well-being of underserved communities by bringing together education, health and livelihoods.")}
             </blockquote>
@@ -238,23 +244,33 @@ export default function AboutPage() {
       <section id="work" className={`${section} bg-[#e8f3f0]`}>
         <div className="container">
           <SectionHeading
-            kicker="Our work"
             title="What we do"
             intro="Four areas of work, carried out with the communities they serve."
           />
           <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {programmes.map(({ title, count, copy }, i) => (
+            {programmes.map(({ title, count, copy, image, imageAlt }) => (
               <article
                 key={title}
-                className="group flex flex-col rounded-[24px] bg-white p-7 ring-1 ring-[#12372e]/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(18,55,46,0.35)] sm:p-9"
+                className="group overflow-hidden rounded-[24px] bg-white ring-1 ring-[#12372e]/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(18,55,46,0.35)]"
               >
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-[#ffc107]/25 px-3 py-1 text-[13px] font-bold text-[#12372e]">
-                    {t(count)}
-                  </span>
+                <figure className="relative h-[220px] overflow-hidden sm:h-[260px]">
+                  <Image
+                    src={image}
+                    alt={t(imageAlt)}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                </figure>
+                <div className="p-7 sm:p-9">
+                  <div className="flex items-center justify-between">
+                    <span className="rounded-full bg-[#ffc107]/25 px-3 py-1 text-[13px] font-bold text-[#12372e]">
+                      {t(count)}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-[24px] font-extrabold leading-tight sm:text-[28px]">{t(title)}</h3>
+                  <p className="mb-0 mt-3 text-[16px] leading-8 text-[#2f473f]">{t(copy)}</p>
                 </div>
-                <h3 className="mt-6 text-[24px] font-extrabold leading-tight sm:text-[28px]">{t(title)}</h3>
-                <p className="mb-0 mt-3 text-[16px] leading-8 text-[#2f473f]">{t(copy)}</p>
               </article>
             ))}
           </div>
@@ -265,7 +281,6 @@ export default function AboutPage() {
       <section id="places" className={section}>
         <div className="container">
           <SectionHeading
-            kicker="Where we work"
             title="Delhi and Uttar Pradesh"
             intro="Delhi and six Uttar Pradesh locations. Registered to operate across India."
           />
@@ -299,8 +314,7 @@ export default function AboutPage() {
       <section id="supporters" className="scroll-mt-20 border-t border-[#12372e]/10 bg-[#f4f8f6] py-20">
         <div className="container grid gap-10 lg:grid-cols-[1fr_2fr]">
           <div>
-            <p className={`${eyebrow} text-[#3f6b60]`}>{t("Supporters")}</p>
-            <h2 className="mt-3 font-title text-[28px] font-extrabold leading-tight sm:text-[34px]">
+            <h2 className="font-title text-[28px] font-extrabold leading-tight sm:text-[34px]">
               {t("With thanks to our resource providers")}
             </h2>
           </div>

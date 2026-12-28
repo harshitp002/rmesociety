@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LocalizedImage as Image, LocalizedImg } from "@/components/localized-image";
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, CheckCircle2, Clock3, Compass, Eye, HandHeart, Handshake, ImagePlus, Leaf, Mail, MapPin, Quote, Scale, ShieldCheck, Sprout, UsersRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, CheckCircle2, Clock3, Compass, Eye, HandHeart, Handshake, Leaf, Mail, MapPin, Quote, Scale, ShieldCheck, Sprout, UsersRound } from "lucide-react";
 import { brand, campaigns, events, faqs, image, programs, stories, team } from "@/content/site-data";
 import { DonationForm, FAQList, MessageForm, ProgressBar } from "@/components/interactive";
 import { Reveal } from "@/components/reveal";
@@ -229,80 +229,41 @@ function CartPage({ checkout = false }: { checkout?: boolean }) {
   return <><PageHero title={checkout ? "Review your details." : "Your basket"} eyebrow="Community shop" /><section className="section-pad container cart-page"><BasketPanel checkout={checkout} /></section></>;
 }
 
-function ProgramImagePlaceholder({
-  label,
-  className = "",
-}: {
-  label: string;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`group relative flex min-h-[220px] items-center justify-center overflow-hidden rounded-[24px] border border-dashed border-[#b8c9bd] bg-[#edf1e9] p-6 text-center ${className}`}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(#9fb8a9_0.7px,transparent_0.7px)] [background-size:14px_14px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute h-44 w-44 rounded-full border border-[#d6aa25]/30 transition-transform duration-700 group-hover:scale-125"
-      />
-      <div className="relative flex flex-col items-center">
-        <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#12372e] shadow-sm transition-transform duration-500 group-hover:-translate-y-1">
-          <ImagePlus size={25} strokeWidth={1.7} />
-        </span>
-        <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#497064]">
-          <T text="Image placeholder" />
-        </span>
-        <span className="mt-1 text-[14px] font-bold text-[#12372e]"><T text={label} /></span>
-      </div>
-    </div>
-  );
-}
-
 export function ProgramDetailPage({ program }: { program: (typeof programs)[number] }) {
-  const featuredImage = program.profileDetails.find((detail) => detail.image)?.image;
+  const featuredImage = {
+    src: program.image,
+    alt: `${program.title} programme`,
+  };
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[#f7f4e9] py-14 sm:py-20 lg:py-24">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-32 -z-10 h-[520px] w-[520px] rounded-full border border-[#d6bd69]/35" />
+      <section className="relative isolate overflow-hidden bg-[#12372e] py-14 text-white sm:py-20 lg:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-32 -z-10 h-[520px] w-[520px] rounded-full bg-[#7fd0c4]/10 blur-3xl" />
         <div className="container grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal className="relative z-10">
-
-           
-            <h1 className="mt-5 max-w-[650px] text-[42px] font-extrabold leading-[1.05] tracking-[-0.05em] text-[#12372e] sm:text-[56px] lg:text-[62px]">
-              <T text={program.title} />
+            <h1 className="max-w-[650px] font-title text-[42px] font-extrabold leading-[1.05] tracking-[-0.05em] text-white sm:text-[56px] lg:text-[62px]">
+              <T text={program.title} /><span className="text-[#ffc107]">.</span>
             </h1>
-            <p className="mt-6 max-w-[560px] text-[17px] leading-8 text-[#5b6963]">
+            <p className="mt-6 max-w-[560px] text-[17px] leading-8 text-white/80">
               <T text={program.description} />
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="button button-green"><T text="Ask about this program" /> <ArrowRight size={17} /></Link>
-              <Link href="/#programs" className="button button-outline"><T text="All programs" /></Link>
+              <Link href="/contact" className="button button-gold"><T text="Ask about this program" /> <ArrowRight size={17} /></Link>
+              <Link href="/#programs" className="button border-white/40 text-white hover:bg-white hover:text-[#12372e]"><T text="All programs" /></Link>
             </div>
           </Reveal>
 
           <Reveal className="relative mx-auto w-full max-w-[650px]">
-            {featuredImage ? (
-              <div className="relative min-h-[350px] overflow-hidden rounded-[24px] sm:min-h-[470px]">
-                <Image
-                  src={featuredImage.src}
-                  alt={featuredImage.alt}
-                  fill
-                  sizes="(min-width: 1024px) 52vw, 100vw"
-                  className="object-cover transition-transform duration-700 hover:scale-[1.035]"
-                />
-              </div>
-            ) : (
-              <ProgramImagePlaceholder
-                label="Add a featured program photo"
-                className="min-h-[350px] sm:min-h-[470px]"
+            <div className="relative min-h-[350px] overflow-hidden rounded-[24px] border border-white/10 sm:min-h-[470px]">
+              <Image
+                src={featuredImage.src}
+                alt={featuredImage.alt}
+                fill
+                sizes="(min-width: 1024px) 52vw, 100vw"
+                className="object-cover transition-transform duration-700 hover:scale-[1.035]"
               />
-            )}
+            </div>
             <div className="absolute -bottom-4 left-5 rounded-2xl bg-[#12372e] px-5 py-4 text-white shadow-[0_12px_35px_rgba(18,55,46,0.18)] sm:left-8">
-              <span className="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#ffc107]"><T text="Program focus" /></span>
               <span className="mt-1 block max-w-[260px] text-[14px] font-semibold">
                 {program.focusPoints.slice(0, 2).map((point, index) => (
                   <span key={point}>{index > 0 && " · "}<T text={point} /></span>
@@ -316,9 +277,8 @@ export function ProgramDetailPage({ program }: { program: (typeof programs)[numb
       <section className="bg-white py-16 sm:py-20">
         <div className="container grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <Reveal>
-            <span className="eyebrow"><T text="Program overview" /></span>
-            <h2 className="mt-3 font-title text-[36px] font-extrabold leading-tight text-[#12372e] sm:text-[46px]">
-              <T text="A closer look at" /> <T text={program.title} />.
+            <h2 className="font-title text-[36px] font-extrabold leading-tight text-[#12372e] sm:text-[46px]">
+              <T text="About" /> <T text={program.title} />
             </h2>
             <p className="mt-5 text-[16px] leading-8 text-[#5b6963]">
               <T text={program.description} />
@@ -344,11 +304,12 @@ export function ProgramDetailPage({ program }: { program: (typeof programs)[numb
         <section className="section-pad bg-white">
           <div className="container">
             <Reveal className="mb-10 max-w-[740px]">
-              <SectionHeading
-                eyebrow="From RME’s 2026 organisational profile"
-                title={<><T text="Programme records:" /> <T text={program.title} /></>}
-                copy="Selected activities and reported observations from RME’s project records."
-              />
+              <h2 className="font-title text-[32px] font-extrabold leading-tight text-[#12372e] sm:text-[40px]">
+                <T text="Programme records:" /> <T text={program.title} />
+              </h2>
+              <p className="mt-4 text-[16px] leading-8 text-[#5b6963]">
+                <T text="Selected activities and reported observations from RME’s project records." />
+              </p>
             </Reveal>
             <div className="grid gap-4 sm:grid-cols-2">
               {program.profileDetails.map((detail) => (
@@ -366,8 +327,8 @@ export function ProgramDetailPage({ program }: { program: (typeof programs)[numb
                       </div>
                     )}
                     <div className="p-6 sm:p-7">
-                      <span className="eyebrow"><T text={detail.period} /></span>
-                      <h3 className="mb-3 mt-3 text-[20px] font-extrabold leading-tight text-[#12372e]"><T text={detail.title} /></h3>
+                      <h3 className="mb-2 text-[20px] font-extrabold leading-tight text-[#12372e]"><T text={detail.title} /></h3>
+                      <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#3f6b60]"><T text={detail.period} /></span>
                       <p className="mb-0 text-[14px] leading-7 text-[#5b6963]"><T text={detail.copy} /></p>
                     </div>
                   </article>
@@ -378,35 +339,12 @@ export function ProgramDetailPage({ program }: { program: (typeof programs)[numb
         </section>
       )}
 
-      <section className="section-pad section-soft">
-        <div className="container">
-          <Reveal className="mb-10">
-            <SectionHeading
-              eyebrow="Photo gallery"
-              title={<><T text="Moments from" /> <T text={program.title} /></>}
-              copy="Add more programme photos here to build on the selected moments shown above."
-            />
-          </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {["Featured activity", "People and participation", "Program in action"].map((label, index) => (
-              <Reveal key={label} className={index === 0 ? "sm:col-span-2 lg:col-span-1" : ""}>
-                <ProgramImagePlaceholder
-                  label={label}
-                  className={index === 0 ? "min-h-[280px] sm:min-h-[360px] lg:min-h-[300px]" : "min-h-[280px]"}
-                />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="container pb-16 md:pb-24">
         <Reveal>
           <div className="relative overflow-hidden rounded-[28px] bg-[#12372e] px-7 py-10 text-white sm:px-10 lg:flex lg:items-center lg:justify-between lg:px-14 lg:py-12">
             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full border border-white/10" />
             <div className="relative max-w-[620px]">
-              <span className="eyebrow eyebrow-light"><T text="Get involved" /></span>
-              <h2 className="mt-3 font-title text-[32px] font-extrabold leading-tight text-white sm:text-[40px]">
+              <h2 className="font-title text-[32px] font-extrabold leading-tight text-white sm:text-[40px]">
                 <T text="Interested in" /> <T text={program.title} />?
               </h2>
               <p className="mb-0 mt-3 text-[15px] leading-7 text-white/75">
@@ -425,7 +363,93 @@ export function ProgramDetailPage({ program }: { program: (typeof programs)[numb
 }
 
 function PolicyPage({ privacy = false }: { privacy?: boolean }) {
-  return <><PageHero title={privacy ? "Privacy, plainly explained." : "A few shared guidelines."} eyebrow={`${brand.name} information`} /><section className="section-pad container policy-copy"><h2><T text={privacy ? "Your information matters." : "Using this community website."} /></h2><p><T text="This sample page gives the project a clear place for its policy information. Replace this section with reviewed, organization-specific text before publishing." /></p><h3><T text={privacy ? "Information you choose to share" : "Community standards"} /></h3><p><T text="Information entered into demo forms on this site is not sent to a server. A live organization should explain what it collects, why it is collected and how visitors can contact the team with questions." /></p><h3><T text="Contact" /></h3><p><T text="Questions about this sample content? Email" /> {brand.email}.</p></section></>;
+  const sections = privacy
+    ? [
+        {
+          title: "Information you provide",
+          paragraphs: [
+            "The contact, volunteer, newsletter and donation forms on this site are demonstrations. Submitting them does not send your entries to RME or save them on a server. Please do not enter sensitive personal, health or payment information in these forms.",
+            "If you choose to email RME using a mail link, your email application and email provider handle the message. Information you send that way is used to respond to your enquiry.",
+          ],
+        },
+        {
+          title: "Information stored in your browser",
+          paragraphs: [
+            "If you change the site language, your preference is saved in your browser’s local storage so the site can remember it on your next visit. This setting stays in your browser and is not submitted to RME.",
+          ],
+        },
+        {
+          title: "Technical information",
+          paragraphs: [
+            "The hosting or network providers may process standard technical information, such as your IP address, browser type, requested pages and request time, to deliver and protect the service. Contact the hosting provider for details about its logs and retention practices.",
+          ],
+        },
+        {
+          title: "Your choices and questions",
+          paragraphs: [
+            "You can clear the saved language preference through your browser’s site-data settings. For questions about information you have sent to RME by email, or to request its correction or deletion, contact us at",
+          ],
+          contact: true,
+        },
+      ]
+    : [
+        {
+          title: "Using this website",
+          paragraphs: [
+            "You may use this website for lawful, personal and informational purposes. Do not misuse the site, interfere with its operation, attempt unauthorized access, or use its content in a way that violates another person’s rights or applicable law.",
+          ],
+        },
+        {
+          title: "Information and availability",
+          paragraphs: [
+            "The website shares general information about RME and its programmes. We aim to keep it current, but details may change and content is provided for general information, not as professional, medical, legal or financial advice. The site may occasionally be unavailable or updated without notice.",
+          ],
+        },
+        {
+          title: "Forms, donations and contact",
+          paragraphs: [
+            "Forms on this site are demonstrations: they do not submit information to RME, process donations or accept payments. A displayed donation amount or confirmation is not a payment request or receipt. Contact RME directly to confirm programme information or arrange support.",
+            "If you follow an email link, your message is handled through your email application and provider.",
+          ],
+        },
+        {
+          title: "Content and external links",
+          paragraphs: [
+            "Unless otherwise noted, website text, design and materials belong to RME. Please contact us before reproducing or distributing them beyond uses permitted by law. Links to other websites are provided for convenience; RME does not control and is not responsible for their content or practices.",
+          ],
+        },
+        {
+          title: "Changes and contact",
+          paragraphs: [
+            "We may update these terms as the website or its services change. Questions can be sent to",
+          ],
+          contact: true,
+        },
+      ];
+
+  return (
+    <>
+      <PageHero title={privacy ? "Privacy Policy" : "Terms & Conditions"} />
+      <section className="section-pad container policy-copy">
+        <p>
+          <T text={privacy
+            ? "This page explains what information this website handles and the choices available to visitors."
+            : "These terms apply when you access or use the RME Society website."} />
+        </p>
+        {sections.map(({ title, paragraphs, contact }) => (
+          <div key={title}>
+            <h2><T text={title} /></h2>
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph}>
+                <T text={paragraph} />
+                {contact && <>{" "}<a href={`mailto:${brand.email}`}>{brand.email}</a>.</>}
+              </p>
+            ))}
+          </div>
+        ))}
+      </section>
+    </>
+  );
 }
 
 function NotFoundPage() {

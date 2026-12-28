@@ -333,20 +333,29 @@ export function SiteFooter() {
 
       {/* BOTTOM BAR */}
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1140px] flex-col items-center justify-between gap-4 px-5 py-6 text-[13.5px] font-bold text-white md:flex-row">
-
-          <p>
-            {t("Copyright ©")} {new Date().getFullYear()}{" "}
-            <span className="text-[#ffc107]">RME Society</span>.
-            {t("All Rights Reserved.")}
+        <div className="mx-auto flex max-w-[1140px] flex-col items-center gap-2 px-5 py-7 text-center">
+          <p className="text-[13px] leading-6 text-white/70 sm:text-[14px]">
+            © {new Date().getFullYear()}{" "}
+            <span className="font-extrabold text-[#ffc107]">
+              Ram Manohar Educational &amp; Samudai Bal Vikas Society
+            </span>{" "}.{t("All Rights Reserved.")}
           </p>
-
-          <div className="flex flex-wrap justify-center gap-6">
-            <Link href="/terms">{t("Terms & Conditions")}</Link>
-            <Link href="/privacy">{t("Privacy Policy")}</Link>
-            <Link href="/cookies">{t("Cookie Settings")}</Link>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-medium text-white/50 sm:text-[12px]">
+            <Link href="/privacy-policy" className="transition hover:text-[#ffc107]">
+              {t("Privacy Policy")}
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/terms-conditions" className="transition hover:text-[#ffc107]">
+              {t("Terms & Conditions")}
+            </Link>
+            <span aria-hidden="true">·</span>
+            <span>
+              {t("Design and developed by")}{" "}
+              <a href="https://northropindia.com/" target="_blank" rel="noreferrer" className="text-white/75 transition hover:text-[#ffc107]">
+                Northrop
+              </a>
+            </span>
           </div>
-
         </div>
       </div>
     </footer>
