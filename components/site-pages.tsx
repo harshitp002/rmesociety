@@ -24,6 +24,8 @@ import HomeGallerySection from "./HomeGallerySection";
 import { ContactPageSection } from "./contact";
 import AboutPage from "./About";
 import GalleryPage from "./gallery-page";
+import VolunteerWithUsPage from "./volunteer-page";
+import WorkingWithUsPage from "./working-with-us";
 import { LocalizedText as T } from "@/components/locale-provider";
 
 function HomePage() {
@@ -169,148 +171,11 @@ function DonatePage() {
 }
 
 function VolunteerPage() {
-  return (
-    <>
-      <CommunityPageHero
-        eyebrow="Join the RME community"
-        title="Bring your time. Find your people."
-        description="Share your interests and skills, and explore ways to take part in community programs."
-        variant="volunteer"
-      />
-      <section className="relative z-10 bg-[#fffdfa] py-12 sm:py-16">
-        <div className="container grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-          <div>
-            <span className="eyebrow"><T text="Many ways to make a difference" /></span>
-            <h2 className="mt-2 font-title text-[32px] font-extrabold leading-tight tracking-[-0.035em] text-[#12372e] sm:text-[40px]">
-              <T text="There is a place for you here." />
-            </h2>
-            <p className="mt-3 text-[14px] leading-7 text-[#69766f]">
-              <T text="RME volunteers can contribute to community activities in different ways. Tell us what interests you, and we can start a conversation about a suitable opportunity." />
-            </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              {[
-                { title: "Flexible", copy: "Share your availability and interests." },
-                { title: "Welcoming", copy: "Let us know how you would like to contribute." },
-                { title: "Community-led", copy: "Take part in work rooted in local needs." },
-              ].map((item) => (
-                <div key={item.title} className="rounded-[16px] border border-[#eee8de] bg-white p-4">
-                  <strong className="font-title text-[14px] font-extrabold text-[#12372e]"><T text={item.title} /></strong>
-                  <p className="mb-0 mt-1 text-[12px] leading-5 text-[#748079]"><T text={item.copy} /></p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-7">
-              <h3 className="font-title text-[14px] font-extrabold text-[#12372e]"><T text="Explore our program areas" /></h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {programs.map((program) => (
-                  <Link
-                    key={program.slug}
-                    href={program.href}
-                    className="rounded-full border border-[#dce8df] bg-[#f5f8f3] px-3 py-2 text-[11px] font-bold text-[#23634f] transition hover:border-[#00715d] hover:bg-[#eaf4ed]"
-                  >
-                    <T text={program.title} />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-[24px] border border-[#eee8de] bg-white p-5 shadow-[0_16px_40px_rgba(18,55,46,0.07)] sm:p-8">
-            <span className="eyebrow"><T text="Take the first step" /></span>
-            <h2 className="mb-2 mt-2 font-title text-[27px] font-extrabold tracking-[-0.03em] text-[#12372e] sm:text-[32px]">
-              <T text="Tell us what you are interested in" />
-            </h2>
-            <p className="mb-6 text-[13px] leading-6 text-[#748079]">
-              <T text="A few details will help us understand how you would like to get involved." />
-            </p>
-            <MessageForm kind="volunteer" />
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  return <VolunteerWithUsPage />;
 }
 
 function WorkWithUsPage() {
-  const opportunities = [
-    {
-      icon: HandHeart,
-      title: "Volunteer your time",
-      copy: "Share your time, skills or interests through community activities and programs.",
-      href: "/become-volunteer",
-      action: "Explore volunteering",
-    },
-    {
-      icon: Handshake,
-      title: "Build a partnership",
-      copy: "Start a conversation with RME about shared priorities and ways to work together.",
-      href: "/contact",
-      action: "Talk with our team",
-    },
-    {
-      icon: BookOpen,
-      title: "Support a program",
-      copy: "Discover RME's program areas and get in touch to discuss how you can support the work.",
-      href: "/contact",
-      action: "Get in touch",
-    },
-  ];
-
-  return (
-    <>
-      <CommunityPageHero
-        eyebrow="Work with RME"
-        title="Let's build something good, together."
-        description="There are many ways to connect with our work. Find the path that feels right for you."
-        variant="work"
-      />
-      <section className="relative z-10 bg-[#fffdfa] py-12 sm:py-16">
-        <div className="container">
-          <div className="mx-auto max-w-[650px] text-center">
-            <h2 className="mt-2 font-title text-[32px] font-extrabold tracking-[-0.035em] text-[#12372e] sm:text-[42px]">
-              <T text="Good work grows through connection." />
-            </h2>
-            <p className="mt-3 text-[14px] leading-7 text-[#69766f]">
-              <T text="Whether you want to contribute your time, explore a partnership or learn about a program, we would be glad to hear from you." />
-            </p>
-          </div>
-          <div className="mt-9 grid gap-4 md:grid-cols-3">
-            {opportunities.map(({ icon: Icon, title, copy, href, action }) => (
-              <article
-                key={title}
-                className="group flex min-h-[270px] flex-col rounded-[22px] border border-[#eee8de] bg-white p-6 shadow-[0_12px_30px_rgba(18,55,46,0.06)] transition duration-300 hover:-translate-y-1 hover:border-[#c5d8ce] hover:shadow-[0_18px_38px_rgba(18,55,46,0.11)] sm:p-7"
-              >
-                <span className="mb-5 grid h-12 w-12 place-items-center rounded-[15px] bg-[#eaf4ed] text-[#00715d] transition-colors group-hover:bg-[#ffc107] group-hover:text-[#12372e]">
-                  <Icon size={22} />
-                </span>
-                <h3 className="font-title text-[19px] font-extrabold text-[#12372e]"><T text={title} /></h3>
-                <p className="mb-6 mt-2 text-[13px] leading-6 text-[#6b7771]"><T text={copy} /></p>
-                <Link
-                  href={href}
-                  className="mt-auto inline-flex items-center gap-2 text-[12px] font-extrabold text-[#00715d]"
-                >
-                  <T text={action} /> <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="bg-[#12372e] py-10 text-white sm:py-12">
-        <div className="container flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-          <div>
-            <span className="eyebrow eyebrow-light"><T text="Start a conversation" /></span>
-            <h2 className="mb-0 mt-2 font-title text-[24px] font-extrabold sm:text-[30px]">
-              <T text="Have an idea or question?" />
-            </h2>
-          </div>
-          <Link href="/contact" className="button button-green">
-            <T text="Contact RME" /> <Mail size={16} />
-          </Link>
-        </div>
-      </section>
-    </>
-  );
+  return <WorkingWithUsPage />;
 }
 
 function EventsPage() {
