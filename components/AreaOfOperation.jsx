@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { states, places } from "./india-data";
+import { states, places } from "../content/india-data";
 import { useLocale } from "@/components/locale-provider";
 
 const locations = [
